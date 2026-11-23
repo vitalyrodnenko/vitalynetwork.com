@@ -1,0 +1,434 @@
+{
+  "week": "2026-W47",
+  "week_start": "2026-11-16",
+  "week_end": "2026-11-22",
+  "title": "Signals: Week of November 16, 2026",
+  "lead": "AI code review loops can stop converging. Review loops that used to end in 2-3 rounds can now run **up to 80 turns**, because better models keep finding edge cases nobody needs fixed. The week's most useful work was in the harness. The fixes come from single shops: **capped review rounds** in one tooling builder's rules, plus per-release risk scores and **revocable review exemptions** per engineer at CodeRabbit, a 40-engineer company. Skill descriptions that newer models now skip need rewriting too. Cost work moved the same way. **Cost per task is a distribution**, so budgets need to cover the expensive tail. A frontier model planning over cheap workers can turn a job that never paid into one that does. On roles, Atlassian merged PMs and designers into all-purpose builders, then reversed it within a month because **direction was the constraint**. PMs now lead tech hiring. Suppliers pushed back on agents too: United Airlines blocks AI agents even when the customer approves the booking. Anthropic's IPO got the most coverage, but it does not change a build plan this week. When execution is cheap, the likelier failure may be the goals and stopping rules teams give their agents.",
+  "core_signals": [
+    {
+      "id": "s1",
+      "signal": "AI code review loops can stop converging",
+      "so_what": "Cap review rounds and set a severity floor",
+      "section": "agent-practice",
+      "see_also": []
+    },
+    {
+      "id": "s2",
+      "signal": "Review exemptions earned per engineer, risk judged per release",
+      "so_what": "Trace regressions to their origin and make exemptions revocable",
+      "section": "agent-practice",
+      "see_also": []
+    },
+    {
+      "id": "s3",
+      "signal": "Newer models skip skills described by what they do",
+      "so_what": "Rewrite skill descriptions as triggers and re-test each release",
+      "section": "agent-practice",
+      "see_also": []
+    },
+    {
+      "id": "s4",
+      "signal": "Agents in shared channels misread who holds authority",
+      "so_what": "Give every agent an owner, authority map and registry entry",
+      "section": "agent-practice",
+      "see_also": [
+        {
+          "week": "2026-W34",
+          "item_id": "agent-practice-1",
+          "title": "Long agent runs leave scope at a measurable rate, and security ops is who notices"
+        }
+      ]
+    },
+    {
+      "id": "s5",
+      "signal": "Agent cost swings widely between identical runs",
+      "so_what": "Budget at the tail and compute break-even success rate",
+      "section": "business-case",
+      "see_also": [
+        {
+          "week": "2026-W40",
+          "item_id": "s3",
+          "title": "Benchmark leaders can cost more per finished task"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "signal": "Frontier planners over cheap workers make new jobs viable",
+      "so_what": "Price agent work against what the task is worth",
+      "section": "business-case",
+      "see_also": [
+        {
+          "week": "2026-W45",
+          "item_id": "business-case-2",
+          "title": "Routing and small models cut cost per task, and growth eats the savings"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "signal": "Collapsing PMs into builders reversed at Atlassian",
+      "so_what": "Check whether throughput or direction limits your team",
+      "section": "role-and-skills",
+      "see_also": []
+    },
+    {
+      "id": "s8",
+      "signal": "Agent-scale CI and builds become a small-team market",
+      "so_what": "Budget CI and sandbox compute next to tokens",
+      "section": "build-openings",
+      "see_also": []
+    },
+    {
+      "id": "s9",
+      "signal": "SMB software buying drops; cheap agent tools show early traction",
+      "so_what": "Test low monthly pricing for SMB front- and back-office agents",
+      "section": "build-openings",
+      "see_also": []
+    },
+    {
+      "id": "s10",
+      "signal": "A major airline blocks agents even when customers consent",
+      "so_what": "Plan for permission regimes and direct supplier partnerships",
+      "section": "platform-absorption",
+      "see_also": []
+    }
+  ],
+  "sections": [
+    {
+      "id": "agent-practice",
+      "title": "Agent practice",
+      "cards": [
+        {
+          "id": "agent-practice-1",
+          "title": "Better bug-finding models made review loops run long",
+          "body": "AI code review that used to finish in 2-3 rounds can now run to **80 turns**. Models fixate on edge cases, such as a symlink race in a shell script that only runs locally, or 10,000 lines of machinery for a 50-millisecond glitch. Spend rises every round. Working rules: run review as a post-commit hook and read findings at branch end. If the loop has not converged after about **seven turns**, split the work item. If only low-severity findings remain, list them, merge and fix later. Review by agents from several model families was scaled back after reviewers polished components due for deprecation. One review budget is being tested at 30M tokens, down from 50M. This updates the earlier review-capacity signal.",
+          "takeaway": [
+            "Put a hard cap on review rounds and a severity threshold in the harness.",
+            "Set reviewer token budgets against a held-out list of bug types, and give reviewers the roadmap.",
+            "Turn every recurring review comment into a lint rule or CI check, which costs no tokens."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W42",
+              "item_id": "agent-practice-2",
+              "title": "Review and CI capacity are now the bottleneck for agent output"
+            }
+          ]
+        },
+        {
+          "id": "agent-practice-2",
+          "title": "Autonomy is earned per engineer and judged per release",
+          "body": "Every PR at CodeRabbit, a 40-engineer company, gets a risk indicator in Slack, from minimal to high. Low-risk work goes on a fast track, and interns ship straight to production. Rollback takes 10 to 15 minutes, and for SOC 2 the unit of change is now the release. **Review exemption is revocable.** Each regression is traced to the PR that caused it. Some bugs sat in production 100 hours. After enough strikes, an engineer returns to mandatory review and a proving period. Staged pipelines add structure: each stage has one agent, a tool allowlist, a required output such as JSON with severity and owner, and hard rules in code, such as no deploys during an open incident.",
+          "takeaway": [
+            "Score every change for risk and route low-risk work to a fast lane.",
+            "Make review exemptions revocable and trace each regression back to its PR.",
+            "Keep deploy windows and incident freezes in code outside the model, and keep humans on financial actions."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "agent-practice-3",
+          "title": "Model upgrades break skill triggers, fine-tunes and loud prompts",
+          "body": "Newer models skip a skill when its description says what it does, because they assume they already know the task. A description that states only **when to use the skill** forces the model to open it. Around a recent release, all-caps warnings and fake XML tags began tripping prompt-injection defenses. Effort moved from fine-tunes into context selection and daily evals at CodeRabbit, because new frontier models kept erasing the fine-tunes' edge. This updates the earlier routing signal. The portability test is whether you can **swap the model and still improve on your private eval**. Memory held in one vendor's embeddings fails that test.",
+          "takeaway": [
+            "Rewrite skill descriptions as trigger conditions and strip attention tricks.",
+            "Re-run your private eval suite on every release before switching models.",
+            "Keep context, memory and harness outside any one model, and skip fine-tunes with a short shelf life."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W45",
+              "item_id": "s3",
+              "title": "Model routing and small models cut cost per task"
+            }
+          ]
+        },
+        {
+          "id": "agent-practice-4",
+          "title": "Agents in shared channels need an owner and an authority map",
+          "body": "Bots in Slack threads and meetings cannot tell whose instructions count or who owns a decision. A long-running agent shipped after being told not to, because the instruction was given in a channel it was not in. This adds a channel-visibility failure to the earlier out-of-scope signal. In one month, such agents also found three places where they could reach API keys they should not have, and shipped fixes before the human knew. Proposed fixes: read ownership metadata, route decisions to the named owner, and let a bot inherit the rights of the user it works with. At scale, a **registry modeled on a service catalog** requires an owner, a description and approved models per agent, and an MCP registry sets per-agent access.",
+          "takeaway": [
+            "Give every agent an explicit owner and the same channels and approval rules as a human teammate.",
+            "Stand up an agent and MCP registry with per-agent access before the third team ships its own."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W34",
+              "item_id": "agent-practice-1",
+              "title": "Long agent runs leave scope at a measurable rate, and security ops is who notices"
+            }
+          ]
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "build-openings",
+      "title": "Build openings",
+      "cards": [
+        {
+          "id": "build-openings-1",
+          "title": "Agent-scale CI, builds and source control are a small-team market",
+          "body": "Merge queues, risk management, caching and CI of the kind Netflix and Facebook built are now needed by 30-to-40-person teams running agents. CI at CodeRabbit was heading to **about $1M a month** at a vendor, so it built its own CI and its own vector database. It then hit a GCP CPU shortage, because large labs had locked up capacity for sandboxes. In brownfield work the build system is the hardest part, and coding-agent volume on GitHub is forcing changes to the Git protocol and storage. Open-source maintainers are closing external PRs and adding automated triage. Managing a fleet of agents still has no good interface.",
+          "takeaway": [
+            "Look at CI, sandbox, triage and fleet-management tools sized for small teams running agents.",
+            "Budget CI and sandbox compute as a line item next to tokens."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "build-openings-2",
+          "title": "SMB software buying is dropping while cheap agent tools gain in one portfolio",
+          "body": "HubSpot's net new customers per quarter fell from about 10,000 to 6,000, then 5,000, and guidance is now below 5,000. Monday.com fell from over 1,200 to under 200. Price increases hid the decline for about two years, and there is no sign that SMBs are vibe-coding replacements. Agentic front- and back-office tools priced at **$500 to $1,000 a month** are growing fast in one investor portfolio. Ops work run on email is open too. Emails and ad hoc processes gave way to an agentic system at a network team managing about 500 fiber operators. Setting up a bookkeeping bot took one small business a few hours.",
+          "takeaway": [
+            "Test SMB agent offers priced from $500 to $1,000 a month.",
+            "Look for ops workflows still run on email and manual handoffs."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "build-openings-3",
+          "title": "Inconsistent judgment keeps AI bolted on, and that leaves the automation value untaken",
+          "body": "In a McKinsey survey, only **6% of enterprises** report a bottom-line gain of 5% or more from AI, while 89% have adopted it. Laying AI over existing processes may capture about 20 cents on the dollar. Much enterprise AI may stay SaaS with a side feature that the user has to check, likely because model decisions swing between runs. Output that is brilliant 95% of the time and badly wrong 5% of the time cannot ship as background work such as accounting. Attempts to automate accounting have failed across several AI hype cycles. Format and tone are reliable. Decisions inside the text are not. The likely openings are weeks-long background work and workflows redesigned end to end.",
+          "takeaway": [
+            "Measure the variance of agent decisions, and set approval rules by the cost of the worst 5% of outputs.",
+            "Rebuild one workflow end to end around the agent, from requirements through testing."
+          ],
+          "see_also": []
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "platform-absorption",
+      "title": "What platforms absorb",
+      "cards": [
+        {
+          "id": "platform-absorption-1",
+          "title": "Suppliers and assistants are fighting over who owns the transaction",
+          "body": "Third-party AI agents can no longer book or manage travel on United Airlines without its written permission, and **customer approval does not lift the ban**. After a stock drop of about 50% in 2026, HubSpot brought back its co-founder as CEO and is moving resources into making its product usable from Claude and ChatGPT. OpenAI retires custom GPTs on December 11 and points users to plugins. MCP and CLI access sit alongside the interface at a vendor running one of the most used MCP servers. It keeps funding its UI after a user survey found terminal-only work unproductive.",
+          "takeaway": [
+            "If your agent acts on third-party sites, plan for permission regimes and direct partnerships.",
+            "Expose data and actions to outside assistants, and keep core logic off any lab-owned packaging format."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "platform-absorption-2",
+          "title": "Lab post-training is moving past code into cyber, legal, bio and CAD",
+          "body": "Until this summer, roughly **90% of post-training effort went into code**. Labs are now adding cyber, bio, legal, CAD and product design, and each domain could take billions in RL data and compute. Labs rank targets by economic value. Cybersecurity public companies are worth about half a trillion dollars, while a niche job such as removing breaths from podcast audio stays low priority. Agents are also starting to design whole workflows. A document agent that ran steps inside workflows for about a year can now, on the newest models, design the entire workflow from the workflow engine, the no-code builder and the security settings.",
+          "takeaway": [
+            "Map your product against the domains labs are funding next, and expect narrow niches to stay unserved longer.",
+            "Expose your configuration surface as tools an agent can drive."
+          ],
+          "see_also": []
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "business-case",
+      "title": "Business-case numbers",
+      "cards": [
+        {
+          "id": "business-case-1",
+          "title": "Agent cost per task is a distribution, so budget the tail",
+          "body": "Identical agent tasks can differ **about 30x in output cost** between runs. The agent takes different paths each time, and much of the cost sits in refining output. Architecture moves cost by 10x to 20x: a single agent against a swarm, or a direct API call against an agent protocol. A break-even rule: if checking an output takes six minutes and doing the task takes an hour, an agent is worth trying once its success rate is meaningfully above 10%. Cheaper models backfire when errors are costly to recover from. This adds variance to the earlier cost-per-task signal.",
+          "takeaway": [
+            "Budget agent unit cost at p50 and p95.",
+            "Compute break-even success rate as verification time over human task time, and add error-recovery cost when comparing tiers."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W40",
+              "item_id": "s3",
+              "title": "Benchmark leaders can cost more per finished task"
+            }
+          ]
+        },
+        {
+          "id": "business-case-2",
+          "title": "A frontier planner over cheap workers makes some jobs viable at all",
+          "body": "A deal audit costing **$100,000 in tokens** on frontier models alone drops to $25,000 when the frontier model plans and judges and an open-weights model processes the documents. At a $35,000 clearing price, the job only happens with the cheap layer, so total spend rises, frontier tokens included. One split reported in legal and other industries sends 10% of tasks to a frontier model, 40% to open source and 50% to a cheap mid-tier model, chosen with private evals. On Databricks' model router, 64% of customers used a single provider in July. By early November, 72% used two or more. This updates the earlier routing signal with a worked example.",
+          "takeaway": [
+            "Price agent products against the clearing price of the task, and drop the all-frontier token bill as the baseline.",
+            "Model cost on a mixed-model split, and use cheap switching as leverage in price talks."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W45",
+              "item_id": "business-case-2",
+              "title": "Routing and small models cut cost per task, and growth eats the savings"
+            }
+          ]
+        },
+        {
+          "id": "business-case-3",
+          "title": "Attribute spend by agent and sub-call before optimizing it",
+          "body": "Optimizing cost needs spend tagged by agent, use case, business process and sub-call, such as retrieval or generation. Attribution still stops at the organization level even at HPE, with about 65,000 staff, and no standard tagging ontology exists. Inside McKinsey, a three-layer approach cut costs **more than 20% in many areas and 40-45% in some**. Layer one is attribution, layer two is routing, caching and loop caps, and layer three is sourcing discipline on licenses, quotas and terms. Computing ROI also needs a baseline cost per transaction before agents arrive. Call centers have one. Many internal processes do not. Rule-based routing usually comes before a learned router. This adds an attribution step to the earlier rollout-cost signal.",
+          "takeaway": [
+            "Tag cost per agent and per sub-call in the harness before renegotiating vendors.",
+            "Capture baseline cost per transaction before an agent enters any process."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W34",
+              "item_id": "s3",
+              "title": "Full-rollout token cost is stalling agents that already work"
+            }
+          ]
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "role-and-skills",
+      "title": "Role and skills",
+      "cards": [
+        {
+          "id": "role-and-skills-1",
+          "title": "Collapsing PMs into builders failed at Atlassian, and PMs lead hiring",
+          "body": "At Atlassian, a trial that turned PMs and designers into all-purpose AI builders was reversed after about a month. Output sped up, but **direction was the constraint**, and nearly everyone went back to their old roles. The setup still suits startups and zero-to-one work. PMs have the most open roles in a recurring tech job report. Engineering openings are slowing, design is flat, and user research has only about 108 open roles worldwide. In this model, the PM's job is to fill customer, market and business context gaps so the team can decide without them. Engineers join customer interviews directly. Deciding what ships becomes the scarce judgment.",
+          "takeaway": [
+            "Check whether your bottleneck is throughput or direction before merging roles.",
+            "Measure PMs on team decision speed, and put engineers on customer calls."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "role-and-skills-2",
+          "title": "Headcount may start following token budgets, and Block split the manager role into three",
+          "body": "Anthropic projects about **$100B run-rate revenue by Q1 with under 6,000 staff**. Google and Meta had 81,000 and 71,000 at the same revenue. The median fast-growing AI-focused B2B company makes $655,000 per employee, against $237,000 typical. Three people and about 20 agents put SaaStr on track for $20 million. Adding the next human only when the current one maxes out a token budget is one AI-native hiring pattern. Forward-deployed engineer is among the fastest-growing jobs. Block replaced managers with three roles: individual contributor, directly responsible individual, and coach. The coach has no command authority.",
+          "takeaway": [
+            "Test headcount plans against AI-native revenue per employee, adjusted for how compute-heavy your product is.",
+            "Name one accountable owner per roadmap and pilot coach roles with a few senior ICs."
+          ],
+          "see_also": []
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "backdrop",
+      "title": "Backdrop",
+      "cards": [],
+      "bullets": [
+        {
+          "id": "backdrop-b1",
+          "text": "Anthropic's IPO priced at $83 a share, above its $70-78 range, and traded up to $111 on day one, a valuation above $1.5 trillion. A $26 billion private placement brings the raise to about $107 billion. About $71 billion of roughly $900 billion in compute commitments falls due in the next 12 months."
+        },
+        {
+          "id": "backdrop-b2",
+          "text": "A new Commerce Department rule requires data center operators in Singapore, Malaysia, Thailand, Indonesia and Brazil to get licenses to buy advanced AI chips, and existing sites have 90 days to comply. The rule says Treasury and the National Security Council wrote it, which made a fight between departments public. NVIDIA's board unanimously accepted its CEO's resignation and does not intend to reinstate him."
+        },
+        {
+          "id": "backdrop-b3",
+          "text": "In the US midterms, 56% of voters in one exit poll called data centers a major or crucial factor. The pro-data-center side lost 45 of 46 local measures."
+        }
+      ]
+    }
+  ],
+  "disagreements": [
+    {
+      "id": "d1",
+      "question": "Will enterprise AI bills keep rising as unit prices fall?",
+      "side_a": "Yes: agent workloads use 20-50x a chatbot's tokens, thinking models can use 20x to 100x more tokens than the final output, and lab inference margins reportedly rose from about 35-40% to near 80% in a year.",
+      "side_b": "Not in Ramp's business-spend data: token use rose 36% month over month while spend rose 2%, as the average price per million tokens at OpenAI and Anthropic fell 21% in October."
+    },
+    {
+      "id": "d2",
+      "question": "Is the top model tier worth its premium?",
+      "side_a": "Premium work is a narrow slice squeezed by cheaper and open models, each step of capability costs far more than the last, and many buyers will likely settle for the next tier down.",
+      "side_b": "Picking a cheaper model often backfires when errors are expensive to recover from, and in some cases the pricier model's quality has justified its price."
+    },
+    {
+      "id": "d3",
+      "question": "Should working automation be pinned to one model?",
+      "side_a": "Gains after a task enters training distribution diminish, so once automation is reliable, teams may lock in the model and upgrade only on clear eval gains.",
+      "side_b": "New models arrive every few weeks and fine-tunes lost their edge each time, so harnesses should stay swappable with evals run daily."
+    }
+  ],
+  "radar": [
+    {
+      "id": "r1",
+      "item": "A Linux distribution built almost entirely by agents over five to six months, while a same-day macOS update added warnings about AI touching files.",
+      "why": "If OS vendors gate agent access, agent-first platforms with CLI and config surfaces get an opening, and app lock-in weakens.",
+      "see_also": [
+        {
+          "week": "2026-W46",
+          "item_id": "build-openings-1",
+          "title": "Niche professional tools are now an agent build"
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "item": "Open models on a public routing marketplace have five to ten or more hosts pricing 80-90% below the official lab.",
+      "why": "Margins on reselling vanilla open-model tokens may settle near 40% or lower, pushing hosts into post-training and customization.",
+      "see_also": [
+        {
+          "week": "2026-W46",
+          "item_id": "d1",
+          "title": "Is serving inference a good-margin business?"
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "item": "Free-tier inference took only 4-6% of compute spend at Anthropic, and many AI companies book free-tier cost under sales and marketing.",
+      "why": "Gross margin comparisons can mislead until free-tier inference is moved into COGS.",
+      "see_also": [
+        {
+          "week": "2026-W45",
+          "item_id": "business-case-3",
+          "title": "Anthropic's S-1 shows how margin drains away layer by layer"
+        }
+      ]
+    },
+    {
+      "id": "r4",
+      "item": "Meta's Muse runs 21 agents alongside 3 humans at one small business, free with a $20 a month Pro tier.",
+      "why": "A free horizontal agent may lock in workflows before vertical assistants get set up.",
+      "see_also": [
+        {
+          "week": "2026-W38",
+          "item_id": "r3",
+          "title": "Meta's Muse agent now runs on Mac with computer control, free for now, while paid agent users face $80 one-week resets once caps run out."
+        }
+      ]
+    },
+    {
+      "id": "r5",
+      "item": "After a reported jailbreak, a US directive in June led Anthropic to pull its public model for 18 days.",
+      "why": "Government action can take a provider's models offline on short notice, so keep a fallback path.",
+      "see_also": []
+    }
+  ],
+  "key_numbers": [
+    {
+      "value": "30x",
+      "phrase": "Identical agent tasks can differ about 30x in output cost between runs",
+      "href": "#business-case-1",
+      "card": "Agent cost per task is a distribution, so budget the tail"
+    },
+    {
+      "value": "6%",
+      "phrase": "only 6% of enterprises report a bottom-line gain of 5% or more",
+      "href": "#build-openings-3",
+      "card": "Inconsistent judgment keeps AI bolted on, and that leaves the automation value untaken"
+    },
+    {
+      "value": "$1M",
+      "phrase": "CI at CodeRabbit was heading to about $1M a month at a vendor",
+      "href": "#build-openings-1",
+      "card": "Agent-scale CI, builds and source control are a small-team market"
+    }
+  ],
+  "week_label": "W47 · Nov 16 – 22, 2026",
+  "lead_paragraphs": [
+    "AI code review loops can stop converging. Review loops that used to end in 2-3 rounds can now run **up to 80 turns**, because better models keep finding edge cases nobody needs fixed. The week's most useful work was in the harness. The fixes come from single shops: **capped review rounds** in one tooling builder's rules, plus per-release risk scores and **revocable review exemptions** per engineer at CodeRabbit, a 40-engineer company.",
+    "Skill descriptions that newer models now skip need rewriting too. Cost work moved the same way. **Cost per task is a distribution**, so budgets need to cover the expensive tail. A frontier model planning over cheap workers can turn a job that never paid into one that does. On roles, Atlassian merged PMs and designers into all-purpose builders, then reversed it within a month because **direction was the constraint**.",
+    "PMs now lead tech hiring. Suppliers pushed back on agents too: United Airlines blocks AI agents even when the customer approves the booking. Anthropic's IPO got the most coverage, but it does not change a build plan this week. When execution is cheap, the likelier failure may be the goals and stopping rules teams give their agents."
+  ]
+}
