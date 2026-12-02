@@ -1,0 +1,461 @@
+{
+  "week": "2026-W48",
+  "week_start": "2026-11-23",
+  "week_end": "2026-11-29",
+  "title": "Signals: Week of November 23, 2026",
+  "lead": "At Anthropic, a classifier now decides which code changes a human reads, and mechanical changes such as SDK bumps **merge and deploy with no human**. Anthropic also packaged the same idea for everyone: GitHub agents that review, fix and approve pull requests against a **policy file in the repo**. So builders now have to write that policy and the checks behind it: shadow traffic, lint gates, an autonomy tier per action. The failure mode showed up too. A multi-agent factory froze under **hundreds of accumulated guardrails**, then shipped more than anyone could test once the rules were cut. On the money side, **AI usage now raises cost of goods sold**. Canva is reassessing its pricing, and a seat price may not cover one person running dozens of agents. Routing is close to universal, yet a model swap can break the prompt cache and raise the bill. On agent shopping, Amazon is negotiating over its ad revenue, and **Walmart opened Black Friday checkout** to Meta's agent with spending caps and a confirmation step. Write your approval policy before you switch on agent approvals.",
+  "core_signals": [
+    {
+      "id": "s1",
+      "signal": "Risk classifiers decide which code changes humans review",
+      "so_what": "Auto-merge one mechanical change class, widen it as trust builds",
+      "section": "agent-practice",
+      "see_also": [
+        {
+          "week": "2026-W33",
+          "item_id": "agent-practice-1",
+          "title": "Replace approval prompts with a classifier that blocks irreversible actions"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "signal": "Anthropic ships agents that approve pull requests by policy",
+      "so_what": "Write your repo approval policy before enabling agent approvals",
+      "section": "platform-absorption",
+      "see_also": [
+        {
+          "week": "2026-W33",
+          "item_id": "platform-absorption-2",
+          "title": "Code review is the new bottleneck, and its separate jobs are coming apart"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "signal": "AI usage now raises cost of goods sold",
+      "so_what": "Price heavy users and automated triggers before launch",
+      "section": "business-case",
+      "see_also": [
+        {
+          "week": "2026-W45",
+          "item_id": "business-case-1",
+          "title": "Agent spend scales with work done, and per-seat budgets break"
+        }
+      ]
+    },
+    {
+      "id": "s4",
+      "signal": "Accumulated guardrails froze a multi-agent factory",
+      "so_what": "Give every agent rule an owner and an expiry",
+      "section": "agent-practice",
+      "see_also": []
+    },
+    {
+      "id": "s5",
+      "signal": "Amazon negotiates agent access while Walmart opens checkout",
+      "so_what": "Model sponsored-placement revenue at risk from agent shoppers",
+      "section": "platform-absorption",
+      "see_also": [
+        {
+          "week": "2026-W39",
+          "item_id": "s2",
+          "title": "Amazon blocks shopping agents while Shopify opens its rails"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "signal": "Model swaps break prompt caches and erase routing savings",
+      "so_what": "Measure cost per completed task, including cache hits and retries",
+      "section": "business-case",
+      "see_also": [
+        {
+          "week": "2026-W45",
+          "item_id": "s3",
+          "title": "Model routing and small models cut cost per task"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "signal": "Autonomy tiers follow stakes, reversibility and runbook coverage",
+      "so_what": "Gate money-moving and schema changes behind named approvers",
+      "section": "agent-practice",
+      "see_also": []
+    },
+    {
+      "id": "s8",
+      "signal": "Shrinking SaaS incumbents sell at low revenue multiples",
+      "so_what": "Prototype one incumbent workflow as a scheduled agent task",
+      "section": "build-openings",
+      "see_also": []
+    },
+    {
+      "id": "s9",
+      "signal": "Agent attack swarms outpace patch rollouts",
+      "so_what": "Run a security sweep and test your patch path",
+      "section": "build-openings",
+      "see_also": [
+        {
+          "week": "2026-W39",
+          "item_id": "build-openings-3",
+          "title": "Models find bugs faster than small firms can patch them"
+        }
+      ]
+    },
+    {
+      "id": "s10",
+      "signal": "Anthropic drops its algorithmic coding round for agent-driven formats",
+      "so_what": "Drop interview questions an agent answers in seconds",
+      "section": "role-and-skills",
+      "see_also": []
+    }
+  ],
+  "sections": [
+    {
+      "id": "agent-practice",
+      "title": "Agent practice",
+      "cards": [
+        {
+          "id": "agent-practice-1",
+          "title": "Let a risk classifier decide which changes a human reads",
+          "body": "This updates the earlier approval-classifier signal and applies it to code review. At Anthropic, a Claude-based classifier runs on every change and decides whether a human must review it, how many reviewers, and from which teams. **Mechanical changes such as SDK version bumps merge and deploy with no human.** That share is small and being pushed up. On a Python-to-Rust rewrite of a full API layer, done in about five to six months, roughly 80% of agent-opened PRs were not deeply read. **Shadow traffic** ran through both systems until daily mismatches were near zero, token counts had to match exactly, and the old system stayed as a fallback.",
+          "takeaway": [
+            "Pick one mechanical change class, auto-merge it behind a classifier, and widen the class as the track record builds.",
+            "Before any agent-driven rewrite, build the shadow-traffic comparison and the fallback path first."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W33",
+              "item_id": "agent-practice-1",
+              "title": "Replace approval prompts with a classifier that blocks irreversible actions"
+            }
+          ]
+        },
+        {
+          "id": "agent-practice-2",
+          "title": "Guardrails that pile up after every incident can freeze an agent system",
+          "body": "Every postmortem at one multi-agent software factory became a permanent rule, and the count reached **400 to 600 fences**. Agents stopped trusting each other, and no allowed action was left. A newer model proposed a reset to 14 fences, with human sign-off for any new one. After the reset the factory shipped 230 to 300 features and fixes a day from one 512 GB Mac Studio. It also launched every backlog item at once, including a pet system players hated, which had to be rolled back, and patch notes became untestable. The fix was **budget pacing**: a fixed spend over a fixed time.",
+          "takeaway": [
+            "Give every guardrail an owner and an expiry, cap the count, and review the list on each model upgrade.",
+            "Put release pacing and human review capacity into the harness before raising agent throughput."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "agent-practice-3",
+          "title": "Keep the harness durable and the sandbox disposable",
+          "body": "Anthropic rebuilt its hosted-agent product, Claude Managed Agents, after the first beta. The first design booted the agent inside a per-session sandbox. The agent died with the sandbox, boot was slow, credentials sat next to the agent, and each session held at least one CPU core. The new design runs the harness on a durable server, spawns sandboxes only to execute work, stores session state separately and **injects credentials at egress through a proxy**. CPU use fell to about a third. Spiky load needs the same care: a customer can fire an agent over 50,000 rows at once, so Clay added throttling, **pause and resume on provider failure** and noisy-neighbor protection.",
+          "takeaway": [
+            "Move secrets out of the sandbox and inject them at the network edge.",
+            "Build per-tenant queues, rate-limit failover and pause-resume before a large customer finds the gaps."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "agent-practice-4",
+          "title": "Set autonomy per action by stakes, reversibility and documentation",
+          "body": "Three tiers keep a small team in control of an agent-run assessment product with tens of thousands of users. Cosmetic fixes such as broken links run alone, expert calls go to **specific named approvers**, and the middle mixes both. Users can dispute a score, and overturned scores feed back into the agent. Draft, review, then delegate is the ladder for a small-business agent, with payments and ordering held to a longer trust period. Planning depth follows reversibility: schemas and interfaces get human-approved plans, while experiments run free behind feature flags. In ops, **autonomy tracks runbook coverage**. Where runbooks are missing, the agent hunts for information that does not exist.",
+          "takeaway": [
+            "Write down which agent actions are autonomous, which need a named approver, and which are mixed.",
+            "Add a user dispute path that feeds back into evals.",
+            "Audit runbooks per service before widening an ops agent's autonomy, and start it as a pager noise filter."
+          ],
+          "see_also": []
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "build-openings",
+      "title": "Build openings",
+      "cards": [
+        {
+          "id": "build-openings-1",
+          "title": "Shrinking SaaS incumbents sell at low multiples while agents rebuild their workflows",
+          "body": "Mailchimp sold for **$3.68B after its prior owner paid $12B**, with revenue shrinking about 5% a year. Airtable and Miro are reportedly near 2x revenue. Marketing automation and lightweight CRM look exposed to agents. A daily agent task that finds European founders who left their companies in the last 24 hours took about an hour to set up. The same job on a legacy marketing suite needs a mandatory $15,000 implementation specialist. Six of 14 collected custom builds were CRMs, and about 50 internal tools built on one app builder run a 50-person company. With building cheaper, **distribution likely decides**: a new CRM would face about two dozen strong competitors, and retention runs low.",
+          "takeaway": [
+            "Target categories with shrinking revenue and low multiples, and prototype one incumbent workflow as a scheduled agent task.",
+            "Name your distribution channel and retention hook before you build, because a copy can ship within weeks."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W46",
+              "item_id": "build-openings-1",
+              "title": "Niche professional tools are now an agent build"
+            }
+          ]
+        },
+        {
+          "id": "build-openings-2",
+          "title": "Attacks run at machine speed, and patch rollout is the gap to sell into",
+          "body": "This updates the earlier signal on bug-finding outpacing patching. A swarm of about 30 AI agents got past two-factor authentication, stole data and encrypted a company's whole system in **14 minutes**. Agents can now work the long tail of weaker targets that scarce hacker time used to skip. Finding bugs is easy: 13 security fixes shipped in one release after a maintainer pointed models at their own code, and open-weight models find holes about as well. A new open-source tool lets an agent write a temporary **exploit-blocking shield on a live Linux server**. It blocked an Elasticsearch exploit that appeared within 12 hours, and both companies behind it call it experimental.",
+          "takeaway": [
+            "Run an agent security sweep on your own code, then time how fast a fix reaches deployed systems.",
+            "Treat a credible security posture as a wedge: many 2021-era B2B apps may fail harsher security reviews in 2027."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W39",
+              "item_id": "build-openings-3",
+              "title": "Models find bugs faster than small firms can patch them"
+            }
+          ]
+        },
+        {
+          "id": "build-openings-3",
+          "title": "Long agent loops make postponed hard problems cheap to try",
+          "body": "Earlier models lost track after about 20 turns, and current ones hold a goal for hours or days. Five devices used as microphones, synced over WebSocket in plain HTML and JavaScript, located a smoke-detector beep to within 40 cm in about 90 minutes, after the model found and applied an old research paper. An overnight run with dozens of sub-agents simulated **1,000 battles** in an RTS game, rebalanced costs and objectives, and made a boring game fun. Asked for more fun, the agents reached for loot boxes and had to be vetoed. Performance debugging runs continuously too: OpenAI's internal agents ran **more than 1,700 investigations** of ChatGPT slowdowns in about three months and found root causes in more than 600.",
+          "takeaway": [
+            "Re-test long-postponed backlog problems as loops with a clear goal, tools and a known-feasible answer.",
+            "Write explicit design constraints so the agent does not add manipulative mechanics."
+          ],
+          "see_also": []
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "platform-absorption",
+      "title": "What platforms absorb",
+      "cards": [
+        {
+          "id": "platform-absorption-1",
+          "title": "Anthropic ships agents that review, fix and approve pull requests",
+          "body": "This updates the earlier signal on code review as the bottleneck: a lab now ships the reviewer. Anthropic released three GitHub-resident agents. One reviews every pull request, one repairs failing checks and merge conflicts, and one approves within a **policy file in the repo**, described as a smarter code-owners file. Teams define what counts as sensitive, and those changes still go to humans. Depending on configuration, **code can land with no person reading it**. Similar loops already exist elsewhere, such as a bug-ticket tool that fixes, tests and pushes live, so this packages a known pattern. Standalone review tools will likely now compete with a default from the model vendor.",
+          "takeaway": [
+            "Write the approval policy before turning agents on: which paths, change types and risk levels keep a human reader.",
+            "Log every agent approval and audit it for security, leaks and code standards."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W33",
+              "item_id": "platform-absorption-2",
+              "title": "Code review is the new bottleneck, and its separate jobs are coming apart"
+            },
+            {
+              "week": "2026-W42",
+              "item_id": "agent-practice-2",
+              "title": "Review and CI capacity are now the bottleneck for agent output"
+            }
+          ]
+        },
+        {
+          "id": "platform-absorption-2",
+          "title": "Amazon negotiates over ads while Walmart opens checkout to Meta's agent",
+          "body": "This updates the earlier signal on Amazon blocking Meta's shopping agent. Two months after the block, the two companies are reportedly negotiating its return. The sticking point is **search results and ads**: Amazon's ad business is above $68B a year, and an agent may skip sponsored listings. Nothing is signed, and both CEOs must approve. Walmart opened its Black Friday deals to the same agent, with in-chat checkout on a saved card, **spending limits, ask-before-buy confirmation** and prices matching its site. The agent has more than 10 million users in the US and Canada, with shopping as the top use. A 2-3% commission and a $20-a-month pro tier are both reported, and the revenue model is unsettled.",
+          "takeaway": [
+            "Decide whether to block or serve shopping agents, and model the sponsored-placement revenue at stake.",
+            "For any agent that spends money, copy Walmart's guardrails: hard cap, confirmation step, no markup.",
+            "Stress-test agent-channel margin with a 2-3% take rate."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W39",
+              "item_id": "platform-absorption-1",
+              "title": "Agent shopping may split retailers by how much they earn from ads"
+            },
+            {
+              "week": "2026-W40",
+              "item_id": "r5",
+              "title": "Meta says its consumer agent will earn a cut of transactions, which gives its growth team a reason to push purchases."
+            }
+          ]
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "business-case",
+      "title": "Business-case numbers",
+      "cards": [
+        {
+          "id": "business-case-1",
+          "title": "AI engagement now raises cost of goods sold, and seats cannot cap it",
+          "body": "This adds public repricing to the earlier signal on per-seat budgets breaking. Canva said it had to reassess pricing because AI image generation is eating into its **cost of goods sold**. Cloud-era costs scaled roughly with demand. AI usage, or agent-to-agent traffic, can push costs up sharply. A seat caps revenue at about $30 per person a month, while one person running many agents can generate thousands of dollars a month in API spend. Usage is also leaving human sessions: **about 90% of Cognition's internal Devin usage** is automated through schedules, API triggers and incident paging. Credit-based pricing is spreading.",
+          "takeaway": [
+            "Model gross margin per heavy user and per automated trigger before launch.",
+            "Tie credits, tiers or caps to inference cost per action."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W45",
+              "item_id": "business-case-1",
+              "title": "Agent spend scales with work done, and per-seat budgets break"
+            },
+            {
+              "week": "2026-W39",
+              "item_id": "s1",
+              "title": "Agentic usage flipped a seat-priced product's margin negative"
+            }
+          ]
+        },
+        {
+          "id": "business-case-2",
+          "title": "Routing is near universal, and cache breaks can erase the savings",
+          "body": "This adds a cost trap to the earlier routing signal. 86% of surveyed companies use model routers or are evaluating them. Switching models **breaks the prompt cache**, so a cheaper model can cost more in practice, and a swap can also change behavior. Task agents such as qualification and enrichment have had saturated evals for about a year. Orchestration and deep research still show a 10x to 100x gap between best and average models. At Clay, roughly 5% of customers want to pick a model. Lovable sends trivial edits to a fine-tuned open model, under a rule that routing never lowers quality. Post-training a small model pays off only at roughly **$10M to $100M of inference spend**.",
+          "takeaway": [
+            "Measure cost per completed task, with cache hit rate and retries, before and after every model swap.",
+            "Default users to an automatic router and keep the manual picker for power users.",
+            "Size the annual inference bill before funding any post-training."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W45",
+              "item_id": "business-case-2",
+              "title": "Routing and small models cut cost per task, and growth eats the savings"
+            }
+          ]
+        },
+        {
+          "id": "business-case-3",
+          "title": "Replacing SaaS moves the cost to tokens, upkeep and compliance",
+          "body": "A Salesforce contract of about **$600,000 a year** got a cancellation notice at a health company, as part of a plan to cut SaaS spend by roughly 80%. Over the same period its Anthropic bill grew about 600%, maintenance became a major time cost, and personal-data duties the vendor used to carry came back in-house. For routine automation, Zapier estimated that agents would cost about **2.1 times its own platform** to run roughly 3,000 customer workflows, mostly because they keep polling for work. A personal CRM with six model round trips per update took about 45 seconds, against about 4 seconds to type a note.",
+          "takeaway": [
+            "Put inference spend, maintenance hours and compliance duties into every build-versus-buy model.",
+            "Use event triggers and plain code for deterministic steps, and call the model only where judgment is needed."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W34",
+              "item_id": "s3",
+              "title": "Full-rollout token cost is stalling agents that already work"
+            }
+          ]
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "role-and-skills",
+      "title": "Role and skills",
+      "cards": [
+        {
+          "id": "role-and-skills-1",
+          "title": "The algorithmic coding interview gives way to agent-directed formats",
+          "body": "Anthropic has dropped its algorithmic coding round. Candidates kept passing every other round and failing it, because its engineers no longer hand-write much code. Design and past-project interviews stayed. Formats under test: reviewing agent-written code, reviewing an agent's system design, and **building with a coding agent**. None is yet as easy to grade consistently as the old round. At Mozilla, senior conversational interviews (IC3 to IC5) needed little change, since the signal was always how candidates reason about trade-offs. Questions like implementing a linked list date from before languages provided those structures. Engineers with **team-lead experience** appear to adapt best, because the job now resembles managing agents.",
+          "takeaway": [
+            "Drop questions an agent answers in seconds, and test specifying, decomposing and reviewing.",
+            "Coach engineers who skipped the management track in delegation, scoping and review."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W39",
+              "item_id": "role-and-skills-2",
+              "title": "Supervising agents is management work, and output counts hide what it costs"
+            }
+          ]
+        },
+        {
+          "id": "role-and-skills-2",
+          "title": "Faster execution widens strategic drift unless agent work maps to owners",
+          "body": "Execution has sped up 10x to 20x on some workloads, and realized value has not kept pace. The gap is **strategic drift**: work that serves no strategy, which grows with execution speed when planning stays flat. In a survey of about 500 mostly large companies, 75% could not show AI value a CFO would accept, and about 12% were very confident they could. Most track activity such as PRs and lines of code. Linking every agent and person to a **work item with a deliverable** makes ROI attributable per initiative and separates out experimental work. Amazon's single-threaded leader model gives one owner an initiative end to end, with written milestones and no override while they are met.",
+          "takeaway": [
+            "Give every agent an owner and a work item, and report AI ROI per initiative.",
+            "Track the share of AI work tied to no strategic initiative, and explain it each quarter."
+          ],
+          "see_also": []
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "backdrop",
+      "title": "Backdrop",
+      "cards": [],
+      "bullets": [
+        {
+          "id": "backdrop-b1",
+          "text": "NVIDIA's board reinstated Jensen Huang as CEO 11 days after he stepped down, citing input from senior US government officials. Before the reversal the stock had fallen seven weeks in a row, down 46%. SEC, FBI and congressional inquiries continue, and Commerce blacklisted Megaspeed over diversion risk."
+        },
+        {
+          "id": "backdrop-b2",
+          "text": "Loudoun County, Virginia, paused new data center applications for one year, affecting as many as 33 projects, and Goldman Sachs warns up to 45% of US data center capacity could be delayed. With the buildout now largely debt-funded, markets are pricing default risk into CoreWeave and Oracle."
+        },
+        {
+          "id": "backdrop-b3",
+          "text": "Amazon paid $7.5 billion for a three-year-old startup that makes AI workloads run across NVIDIA GPUs, Google TPUs and Amazon's Trainium chips. Amazon is preparing to sell Trainium to outside customers."
+        }
+      ]
+    }
+  ],
+  "disagreements": [
+    {
+      "id": "d1",
+      "question": "Is orchestrating agents a durable human job?",
+      "side_a": "Yes: engineering now resembles managing agents, engineers with team-lead experience adapt best, and demand for engineers has gone up.",
+      "side_b": "No: on an exponential capability curve, automation absorbs the orchestration role too, so roles built around it carry an expiry date."
+    },
+    {
+      "id": "d2",
+      "question": "Can app-building platforms make customer-facing apps safe?",
+      "side_a": "Yes: scanning every project, auto-patching dependencies and formally verifying database access rules in a loop with the agent can make data provably inaccessible.",
+      "side_b": "Not yet: agents can maintain apps but cannot secure them, and a vibe-coded agent app with a fail-open auth flaw leaked about 600,000 model credits over three weeks."
+    }
+  ],
+  "radar": [
+    {
+      "id": "r1",
+      "item": "Looped transformers spread: GLM 5.4 claims the intelligence of a 2-3T-parameter model at 750B parameters, with no benchmarks yet.",
+      "why": "Cheaper inference may arrive without visible reasoning traces, which breaks evals and audits built on them.",
+      "see_also": []
+    },
+    {
+      "id": "r2",
+      "item": "A long-horizon codebase benchmark scores top models at 15% and 16.3%, and slop patterns appear to grow with each model generation.",
+      "why": "Upgrades may bring style regressions, so code-quality checks belong in every upgrade run.",
+      "see_also": [
+        {
+          "week": "2026-W37",
+          "item_id": "agent-practice-3",
+          "title": "On every model upgrade, delete scaffolding and rerun private evals"
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "item": "OpenAI pays local trainers up to $8,000 a month in about 20 US cities to teach small businesses AI tools.",
+      "why": "Customer acquisition may be shifting from ads to subsidized human trainers, at a stipend close to what a consultant or agency would charge.",
+      "see_also": []
+    },
+    {
+      "id": "r4",
+      "item": "Companies gate powerful AI tools behind a skills score, and passive measurement from chat, email and code is in research preview.",
+      "why": "AI readiness per role may become a hiring and access gate, with privacy fights to follow.",
+      "see_also": []
+    },
+    {
+      "id": "r5",
+      "item": "SpaceX's AI unit is reportedly being repositioned toward renting compute, with revenue per GPU as the internal measure.",
+      "why": "A frontier contender may turn into a compute supplier to the other labs.",
+      "see_also": []
+    }
+  ],
+  "key_numbers": [
+    {
+      "value": "about 90%",
+      "phrase": "about 90% of Cognition's internal Devin usage",
+      "href": "#business-case-1",
+      "card": "AI engagement now raises cost of goods sold, and seats cannot cap it"
+    },
+    {
+      "value": "$10M to $100M",
+      "phrase": "$10M to $100M of inference spend",
+      "href": "#business-case-2",
+      "card": "Routing is near universal, and cache breaks can erase the savings"
+    },
+    {
+      "value": "$600,000",
+      "phrase": "$600,000 a year",
+      "href": "#business-case-3",
+      "card": "Replacing SaaS moves the cost to tokens, upkeep and compliance"
+    }
+  ],
+  "week_label": "W48 · Nov 23 – 29, 2026",
+  "lead_paragraphs": [
+    "At Anthropic, a classifier now decides which code changes a human reads, and mechanical changes such as SDK bumps **merge and deploy with no human**. Anthropic also packaged the same idea for everyone: GitHub agents that review, fix and approve pull requests against a **policy file in the repo**. So builders now have to write that policy and the checks behind it: shadow traffic, lint gates, an autonomy tier per action.",
+    "The failure mode showed up too. A multi-agent factory froze under **hundreds of accumulated guardrails**, then shipped more than anyone could test once the rules were cut. On the money side, **AI usage now raises cost of goods sold**. Canva is reassessing its pricing, and a seat price may not cover one person running dozens of agents.",
+    "Routing is close to universal, yet a model swap can break the prompt cache and raise the bill. On agent shopping, Amazon is negotiating over its ad revenue, and **Walmart opened Black Friday checkout** to Meta's agent with spending caps and a confirmation step. Write your approval policy before you switch on agent approvals."
+  ]
+}
