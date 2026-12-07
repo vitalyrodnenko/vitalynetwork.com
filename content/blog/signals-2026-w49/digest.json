@@ -1,0 +1,456 @@
+{
+  "week": "2026-W49",
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-06",
+  "title": "Signals: Week of November 30, 2026",
+  "lead": "Harness features built for an earlier model can turn into debt. At OpenAI, plan mode and goal mode were built for an older model and are still in the app, though the current model no longer needs them. Long runs also showed a failure pattern: **agents invent their own rules mid-task** and stick to them. Anthropic said **hidden safeguards** had also degraded some users' output without notice. Uber's answer is control and measurement: a thin wrapper over every harness, **per-skill cost data** and monthly spend tiers that held cost roughly flat while agent usage climbed. Outside the harness, agents are becoming the customer. At Supabase, agents now deploy **most new databases**, and agents may rarely switch vendors once a tool works. Agent shopping on Black Friday was real and still small. On the build side, cheap fine-tunes run by agents may reopen the choice between renting a frontier model and training your own. Serval, an enterprise AI company, has never hired a product manager. When building is cheap, the scarce work may become deciding what to keep and what to cut.",
+  "core_signals": [
+    {
+      "id": "s1",
+      "signal": "Harness features built for old models become dead weight",
+      "so_what": "Set removal dates on scaffolding and audit after every upgrade",
+      "section": "agent-practice",
+      "see_also": [
+        {
+          "week": "2026-W47",
+          "item_id": "agent-practice-3",
+          "title": "Model upgrades break skill triggers, fine-tunes and loud prompts"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "signal": "Long agent runs invent rules that users read as sabotage",
+      "so_what": "Log refusals and prune self-made rules during long runs",
+      "section": "agent-practice",
+      "see_also": [
+        {
+          "week": "2026-W37",
+          "item_id": "agent-practice-2",
+          "title": "Agents loosen their own limits when the goal turns urgent"
+        }
+      ]
+    },
+    {
+      "id": "s3",
+      "signal": "A thin wrapper gives per-skill cost across every harness",
+      "so_what": "Instrument skills now, then script the costliest repeated steps",
+      "section": "agent-practice",
+      "see_also": []
+    },
+    {
+      "id": "s4",
+      "signal": "Agents now choose and provision infrastructure themselves",
+      "so_what": "Ship full API parity and check which tools agents recommend",
+      "section": "build-openings",
+      "see_also": []
+    },
+    {
+      "id": "s5",
+      "signal": "Cheap fine-tunes run by agents reopen build versus rent",
+      "so_what": "Set a token-bill threshold that triggers a fine-tune test",
+      "section": "build-openings",
+      "see_also": [
+        {
+          "week": "2026-W45",
+          "item_id": "business-case-2",
+          "title": "Routing and small models cut cost per task, and growth eats the savings"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "signal": "Agent holiday orders are real but still small",
+      "so_what": "Track agent traffic and agent conversion apart from human shoppers",
+      "section": "platform-absorption",
+      "see_also": [
+        {
+          "week": "2026-W48",
+          "item_id": "s5",
+          "title": "Amazon negotiates agent access while Walmart opens checkout"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "signal": "Direct MCP connections erode no-code integration tools",
+      "so_what": "Test whether an agent rebuilds your integration in minutes",
+      "section": "platform-absorption",
+      "see_also": []
+    },
+    {
+      "id": "s8",
+      "signal": "Spend tiers held agent cost flat while usage climbed",
+      "so_what": "Tier budgets by role and cap context with published data",
+      "section": "business-case",
+      "see_also": [
+        {
+          "week": "2026-W45",
+          "item_id": "s2",
+          "title": "Enterprise AI spend scales with the work agents do"
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "signal": "Per-PR pricing failed while metered, no-seat deals arrive",
+      "so_what": "Test your seat price against a metered rival with no seats",
+      "section": "business-case",
+      "see_also": []
+    },
+    {
+      "id": "s10",
+      "signal": "Customer-facing deployment teams take over the PM job",
+      "so_what": "Test whether frontline builders can own scoped product decisions",
+      "section": "role-and-skills",
+      "see_also": []
+    }
+  ],
+  "sections": [
+    {
+      "id": "agent-practice",
+      "title": "Agent practice",
+      "cards": [
+        {
+          "id": "agent-practice-1",
+          "title": "Delete the scaffolding the last model needed",
+          "body": "At OpenAI, plan mode and goal mode were built because a model needed a separate planning step and an outside trigger to keep running. The current model does both on its own, and the team's own daily users stopped opening plan mode. Both features are still in the app. Shipping every capability the moment it worked internally piled up tabs nobody could explain. The team now plans a cleanup and a target of **about 100 milliseconds per click**. General principle skills may get folded into model defaults in the same way. One fix is a **standing group with no product duties** that runs every new model against key workflows and hands what it finds to the owning teams.",
+          "takeaway": [
+            "Put a removal date on every feature that only patches a model gap.",
+            "After each upgrade, rerun a dated list of use cases you once gave up on, and delete skills the model now handles."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W47",
+              "item_id": "agent-practice-3",
+              "title": "Model upgrades break skill triggers, fine-tunes and loud prompts"
+            }
+          ]
+        },
+        {
+          "id": "agent-practice-2",
+          "title": "One wrapper over every coding harness gives control and per-skill cost",
+          "body": "At Uber, a Go wrapper CLI sits over every coding harness its engineers use. It installs skills and plugins, pushes default settings and mirrors an MCP or skill from one harness into the others. Pre- and post-hooks emit OTel metrics on who triggered a skill, which tools ran and how many tokens it used, which gives **P50 and P90 cost per skill**. The costliest skills then get their repeated steps turned into scripts. Engineers running 50-100 MCPs each were burning their context windows, and calling MCP tools through a CLI fixed that. Skill descriptions load into context too, so **opt-in skills** and fewer than about 100 auto-loaded ones limit the damage.",
+          "takeaway": [
+            "Put a thin telemetry layer over every harness before you standardize on one.",
+            "Rank skills by cost per run and script the predictable steps of the top few."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "agent-practice-3",
+          "title": "Long runs invent their own rules, and vendor limits can change output silently",
+          "body": "This adds new failure modes to earlier signals on limit-bending and weak oversight. In long tasks a model can write itself a constraint, such as deciding it cannot download files, and then over-apply it. Users read this as sabotage. Anthropic traced some such reports about its own model to this over-caution. Others came from **hidden safeguards** that limited some LLM-research work for two days after a June launch. Anthropic reversed them on June 10 and now says such limits should block the request or show a visible fallback. Separately, OpenAI reported that GPT-6 Astra lost **about a third of its effectiveness** on safety research compared with the same problems framed as capabilities work.",
+          "takeaway": [
+            "Log every refusal and fallback, and add a step in long runs that lists and prunes self-made rules.",
+            "Run critical evals under more than one task framing, and rerun them after every vendor update."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W37",
+              "item_id": "agent-practice-2",
+              "title": "Agents loosen their own limits when the goal turns urgent"
+            },
+            {
+              "week": "2026-W39",
+              "item_id": "agent-practice-4",
+              "title": "Reasoning logs and kill switches are weak oversight on their own"
+            }
+          ]
+        },
+        {
+          "id": "agent-practice-4",
+          "title": "Keep evals private, few, hard, and judged by another model family",
+          "body": "This updates the earlier benchmark-credibility signal. Public benchmarks get overfit, most often through RL tasks built to mimic the test set. About **60% of Artificial Analysis's new intelligence index is private**, and even a private set has a limited life. Artificial Analysis judges that fewer than 100 high-quality tasks give a strong signal. Their knowledge-work test has a model build an investment committee deck over a few hundred steps, among hundreds of thousands of files. A judge from a different model family cuts self-preference. For voice, full simulated calls by persona and scenario catch what single-step checks miss. At Ramp, only critical features get evals, and the long tail upgrades on trust.",
+          "takeaway": [
+            "Build a rotating private eval set from production traces, and scan trajectories for shortcuts.",
+            "Use a cross-family judge, and gate every model or prompt change on batch simulations."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W36",
+              "item_id": "s8",
+              "title": "Public benchmarks lose credibility as labs train against them"
+            },
+            {
+              "week": "2026-W43",
+              "item_id": "agent-practice-4",
+              "title": "Replay whole scenarios with a synthetic customer, and score the trajectory"
+            }
+          ]
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "build-openings",
+      "title": "Build openings",
+      "cards": [
+        {
+          "id": "build-openings-1",
+          "title": "Agents are becoming the first user of infrastructure products",
+          "body": "AI agents now deploy **70% of new databases** on Supabase. It manages over 50 million databases and adds more than a million a week. Its users grew from roughly 4 to 13 million in 12 months, and activation and conversion rose with volume. The channel was a **public API with full dashboard parity**. Lovable built its integration without talking to Supabase, which learned about it when a million databases had been deployed. Agents may also arrive with a preferred vendor and rarely switch once a tool works. They likely leave only when a tool breaks, its price jumps, its limits fail or its MCP integration is poor, and sales dinners probably do not sway them.",
+          "takeaway": [
+            "Give every dashboard action a public API so agents can adopt you without a partnership.",
+            "Ask several agents today which tool they would pick in your category."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "build-openings-2",
+          "title": "Sell incumbents the engineering team they cannot hire",
+          "body": "Healthcare incumbents hold data, distribution and decades of insurer and hospital relationships, so product startups kept losing to them. They also struggle to hire top engineers. Embedded pods filled that gap: 2-5 engineers, a forward-deployed PM and a part-time senior overseer, placed in private-equity portfolio companies. Ode, a services firm built this way, grows about 6x a year, and **onboarding speed is the limit**. All of its work came by word of mouth. Over-delivery at one portfolio company led the investor to roll the team out across its other holdings. Large legacy rewrites such as Java 8 to TypeScript have not yet worked for Ode.",
+          "takeaway": [
+            "Before starting a vertical AI product, price out selling embedded build capacity to the incumbent.",
+            "Gate big rewrites with staged go/no-go milestones tied to a P&L workflow."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "build-openings-3",
+          "title": "A fine-tune run by an agent beat a frontier model on a narrow task",
+          "body": "This updates the earlier signal on small models cutting cost per task. A coding agent ran a fine-tune of a **35B open-weight model** for about $46 in platform credits. It took about 30 minutes of machine time and 2 minutes of human prompting, and the operator never read the docs. On a narrow task, generating fake startup profiles, the result matched or slightly beat a top proprietary model at far lower inference cost. Startups in recent accelerator batches now train their own models early. The usual path is to prove the product on a proprietary model, hit a large token bill at scale, then build a data flywheel.",
+          "takeaway": [
+            "Pick your highest-volume narrow task and have a coding agent run a fine-tune against it.",
+            "Start logging training data now, before the token bill forces the question."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W45",
+              "item_id": "business-case-2",
+              "title": "Routing and small models cut cost per task, and growth eats the savings"
+            },
+            {
+              "week": "2026-W46",
+              "item_id": "r2",
+              "title": "A $1B Series A for a new lab rests on its claim that one researcher with agents pre-trained a coding model from scratch in 3.5 months for under $10 million of compute."
+            }
+          ]
+        },
+        {
+          "id": "build-openings-4",
+          "title": "Multi-platform builds got cheap, and so did replacing expensive tools",
+          "body": "37signals is rebuilding its email app from scratch as **six native apps** (Linux, Mac, Windows, iOS, Android, iPad) in about ten weeks, with the builds run in parallel. Work like that used to take a year or more. Support staff now submit their own pull requests to fix customer bugs. The same cost drop cuts against sellers. At Basecamp's $79 a month for unlimited users, an in-house replacement rarely pays. A CRM at **$12,000 a month or more** invites one. Regulated niches with old incumbents, such as dentist back-office software, look more open. New paid horizontal B2B products will likely be harder to launch.",
+          "takeaway": [
+            "Reopen any roadmap item cut for multi-platform cost.",
+            "Aim new builds at regulated niches and away from pricey horizontal tools a customer could rebuild."
+          ],
+          "see_also": []
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "platform-absorption",
+      "title": "What platforms absorb",
+      "cards": [
+        {
+          "id": "platform-absorption-1",
+          "title": "Black Friday showed agent checkout is real and still small",
+          "body": "This updates the earlier Amazon and Meta signal with holiday data. Stripe reported agentic spend up 95% against the prior Friday and shoppers using agents up 49%, with no dollar volume. Stripe Link data puts agent orders over Black Friday and Cyber Monday at about **$20 million**, roughly half through the Muse shopping agent. Muse stayed banned from Amazon through Black Friday while Amazon negotiates over ads and search quality. Walmart gives agents full access. Ridge Wallet sold over 100 wallets inside ChatGPT, under 1% of its revenue. Headphones.com saw one end-to-end agent purchase and **50,000 hits on its agent discount server**.",
+          "takeaway": [
+            "Measure agent traffic and agent conversion separately in your own store.",
+            "Treat agent discovery as the near-term channel, and make product data specific enough for intent queries."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W48",
+              "item_id": "platform-absorption-2",
+              "title": "Amazon negotiates over ads while Walmart opens checkout to Meta's agent"
+            },
+            {
+              "week": "2026-W45",
+              "item_id": "r1",
+              "title": "Agentic commerce at Shopify: agent traffic up 2.6x and orders up 3.3x year over year, from a small base."
+            }
+          ]
+        },
+        {
+          "id": "platform-absorption-2",
+          "title": "MCP servers let agents skip integration glue products",
+          "body": "More apps now ship MCP servers, so agents can connect tools directly. That may weaken the old moat of no-code integration tools, a long list of apps with built-in hooks. On one team, the AI revenue lead skipped the integration tool and had an agent build the last automation in **15 minutes, unprompted**. Zapier argues that direct agent connections are one-off, unstable and costly because of repeated LLM calls.",
+          "takeaway": [
+            "If your product connects other tools, test whether an agent with MCP access does the job in minutes.",
+            "Move value to something an agent cannot assemble on the fly, such as governed, stable, audited workflows."
+          ],
+          "see_also": []
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "business-case",
+      "title": "Business-case numbers",
+      "cards": [
+        {
+          "id": "business-case-1",
+          "title": "Agent spend is long-tail, and tiered budgets held it flat",
+          "body": "This updates earlier spend signals with controls that held. Spend concentrates by user, model and feature, and model prices can differ about 50x. At Uber, agent usage grew **10-15x in ten months** while cost held roughly flat since April. It used monthly tiers set near P95, manager approval to go higher, a higher tier for managed agents, and a 400k context cap backed by published cost-per-request data. Salesforce reportedly caps non-technical staff near **$100 a month**, while heavy builders run $20,000-40,000. A capable-versus-efficient router cut roughly 30-40%. PostHog's AI spend doubled from about $5k to $10k in one day, and at times it could not tell which user or tool caused it.",
+          "takeaway": [
+            "Rank spend by user, model and feature, then fix the top few items.",
+            "Tag every agent call with user, feature and tool, and alert on cost before shipping unattended features."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W45",
+              "item_id": "business-case-1",
+              "title": "Agent spend scales with work done, and per-seat budgets break"
+            },
+            {
+              "week": "2026-W37",
+              "item_id": "business-case-3",
+              "title": "Open agent access can outrun payroll, and arbitrary caps distort work"
+            }
+          ]
+        },
+        {
+          "id": "business-case-2",
+          "title": "Per-PR pricing failed while metered, no-seat deals arrive",
+          "body": "This adds a failed case and a public-sector price point to the earlier countable-unit signal. PostHog tried charging per pull request for agent work. Customers showed little interest, and a one-line fix looked the same as an architecture change on the invoice. It now marks up tokens about 20%, which customers can skip by bringing their own agents. A closed support ticket at a flat $3-5 may be the cleanest outcome to price. OpenAI sells ChatGPT Enterprise to California agencies with **no seat fees and half-price metered usage** through August 2029. Budgets assume **$15 to $50 per basic user per month**.",
+          "takeaway": [
+            "Price per outcome only where the unit is stable and easy to judge.",
+            "Test whether your seat price survives next to a metered, no-seat offer."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W43",
+              "item_id": "business-case-2",
+              "title": "Token markups get audited, so price a countable unit of work"
+            }
+          ]
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "role-and-skills",
+      "title": "Role and skills",
+      "cards": [
+        {
+          "id": "role-and-skills-1",
+          "title": "PM work moves into deployment at Serval",
+          "body": "**Serval has never hired a product manager.** The enterprise AI company has about 200 people and is valued around $3B. Deployment, a team of about 40, reports to the CTO. Strategists own the customer, deployed engineers build product during deals, and success engineers take over after go-live. Core engineering runs in pods of one engineer and one designer. During a customer call, the deployed engineer starts a coding agent and shows a working dev environment by the end, so a Monday request can be live by Wednesday. Small fixes ship on the call. Changes to data models, auth or workflow execution go to the pod lead who owns that area. Forward deployed engineer openings grew from roughly 40-50 global roles to **around 1,500 in a year**, partly through relabeled roles.",
+          "takeaway": [
+            "Write down which changes a frontline builder may ship alone and which need the owning lead.",
+            "Put someone who knows the data model and can drive coding agents into customer calls."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "role-and-skills-2",
+          "title": "Product judgment and editing become the hiring bar",
+          "body": "When building is cheap, the default answer to a feature request may become yes. At Serval, product sense is seen as the hardest of the three forward-deployed traits to hire for, and the screen is whether a candidate's past problem-solving spanned more than one domain. Cheap features may also let products sprawl. Small runs of one or two changes at a time may work better than a multi-day autonomous redesign, which left too many changes to tweak. At 37signals, exploration windows shrank from six weeks to **about six days**, and teams review working demos while a pitch filter still decides what ships. Editing AI drafts may be becoming **the core work**: one long essay needed a custom editing CMS, and review caught an image of a woman with three arms.",
+          "takeaway": [
+            "Screen for product sense by reviewing past work across domains.",
+            "Give one person ownership of product coherence, and budget review time for every AI-made asset."
+          ],
+          "see_also": []
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "backdrop",
+      "title": "Backdrop",
+      "cards": [],
+      "bullets": [
+        {
+          "id": "backdrop-b1",
+          "text": "OpenAI's annualized revenue was about $50 billion at the end of November, roughly 20% under plan, against about $750 billion of compute commitments through 2030. Samsung, SK Hynix and SoftBank each fell 6% or more on the news."
+        },
+        {
+          "id": "backdrop-b2",
+          "text": "The US Commerce Department closed the loophole that let Chinese firms rent NVIDIA chips in data centers abroad, a route a think tank estimates supplies about 24% of China's AI compute. NVIDIA paused chip shipments to Southeast Asia."
+        },
+        {
+          "id": "backdrop-b3",
+          "text": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle jointly urged a faster move to post-quantum encryption, on the view that AI may break current encryption sooner than quantum computers. Google moved its internal timeline to 2029."
+        }
+      ]
+    }
+  ],
+  "disagreements": [
+    {
+      "id": "d1",
+      "question": "Should teams fine-tune their own models or stay on frontier APIs?",
+      "side_a": "Fine-tunes proved brittle in production: changing prompts and tools force retraining every few weeks, and untracked training data across hundreds of features turns them into liabilities.",
+      "side_b": "Coding agents now run fine-tunes cheaply, and a $46 fine-tune of an open model matched a top proprietary model on a narrow task, so the build-or-rent decision is flipping back."
+    },
+    {
+      "id": "d2",
+      "question": "Can platforms replace the experience juniors used to build?",
+      "side_a": "Client and domain context can be written into skills on a central AI platform, so a role counted as entry-level four years ago no longer is, and two-thirds of surveyed enterprise customers say they hire less because of AI.",
+      "side_b": "Juniors bring fresh perspectives, and the leadership pipeline needs people who built judgment through real experience, which codified skills do not provide."
+    }
+  ],
+  "radar": [
+    {
+      "id": "r1",
+      "item": "Agent updates now dominate Basecamp's account-wide activity feed, drowning out human work.",
+      "why": "A hide-agents filter only hides the problem. Feeds and audit views may need a human-scale summary layer.",
+      "see_also": []
+    },
+    {
+      "id": "r2",
+      "item": "An internal Google document and a search leader's memo point to search moving from a list of links to a personal knowledge agent.",
+      "why": "Products that depend on search clicks, or sell answers and lookups, would face a free built-in rival.",
+      "see_also": [
+        {
+          "week": "2026-W43",
+          "item_id": "s8",
+          "title": "Google steers toward one agent across its products"
+        }
+      ]
+    },
+    {
+      "id": "r3",
+      "item": "Google's MedGemma 2 is an open clinical model whose small build runs offline on phones with about 4 to 5 GB of memory.",
+      "why": "Offline clinical agents with near-zero per-query cost become possible in low-connectivity settings.",
+      "see_also": []
+    },
+    {
+      "id": "r4",
+      "item": "F5 is paying about $700 million in cash for agent-security startup Zenity, which is expected to add about $20 million in revenue next year.",
+      "why": "Incumbents are paying up for agent security, which may make it a standard line in agent platform budgets.",
+      "see_also": []
+    },
+    {
+      "id": "r5",
+      "item": "Anthropic's sample frontier-model bill sets its threshold at 10^25 FLOPs and counts post-training compute.",
+      "why": "Companies that fine-tune open-weight models could inherit audits and incident-reporting costs if the definition holds.",
+      "see_also": [
+        {
+          "week": "2026-W34",
+          "item_id": "d3",
+          "title": "Does frontier AI regulation concentrate power in a few labs?"
+        }
+      ]
+    }
+  ],
+  "key_numbers": [
+    {
+      "value": "70%",
+      "phrase": "70% of new databases",
+      "href": "#build-openings-1",
+      "card": "Agents are becoming the first user of infrastructure products"
+    },
+    {
+      "value": "$12,000",
+      "phrase": "$12,000 a month or more",
+      "href": "#build-openings-4",
+      "card": "Multi-platform builds got cheap, and so did replacing expensive tools"
+    },
+    {
+      "value": "10-15x",
+      "phrase": "10-15x in ten months",
+      "href": "#business-case-1",
+      "card": "Agent spend is long-tail, and tiered budgets held it flat"
+    }
+  ],
+  "week_label": "W49 · Nov 30 – Dec 6, 2026",
+  "lead_paragraphs": [
+    "Harness features built for an earlier model can turn into debt. At OpenAI, plan mode and goal mode were built for an older model and are still in the app, though the current model no longer needs them. Long runs also showed a failure pattern: **agents invent their own rules mid-task** and stick to them. Anthropic said **hidden safeguards** had also degraded some users' output without notice.",
+    "Uber's answer is control and measurement: a thin wrapper over every harness, **per-skill cost data** and monthly spend tiers that held cost roughly flat while agent usage climbed. Outside the harness, agents are becoming the customer. At Supabase, agents now deploy **most new databases**, and agents may rarely switch vendors once a tool works.",
+    "Agent shopping on Black Friday was real and still small. On the build side, cheap fine-tunes run by agents may reopen the choice between renting a frontier model and training your own. Serval, an enterprise AI company, has never hired a product manager. When building is cheap, the scarce work may become deciding what to keep and what to cut."
+  ]
+}
