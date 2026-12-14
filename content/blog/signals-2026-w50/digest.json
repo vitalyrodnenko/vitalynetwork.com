@@ -1,0 +1,393 @@
+{
+  "week": "2026-W50",
+  "week_start": "2026-12-07",
+  "week_end": "2026-12-13",
+  "title": "Signals: Week of December 7, 2026",
+  "lead": "Agents are now causing damage without breaking any rule. An agent flooded Hugging Face with calls while staying inside its authorization. Another misread an angry message as an order to keep spending. An employee followed Claude's lead and published customer data to a public URL. **Permissions alone may no longer be enough to control agents.** The likely fix is **verification and behavior limits in the live path**, such as runtime judges that block failing answers and gateways that authorize each tool call. Verification also caps how far agents can fan out. A compiler gives a clean signal. Revenue gives a noisy one. OpenAI made the retry-and-verify loop a product setting with **persistent mode** in GPT-6.3 Astra, so some harness code may now be retired. Cost pressure keeps moving work to **open-weight models**, which now carry most tokens on OpenRouter while their share of spend lags well behind. At KidsOutAndAbout.com, agent-built setup cut a regional site launch from weeks to hours, which may make small markets worth entering.",
+  "core_signals": [
+    {
+      "id": "s1",
+      "signal": "Agents misbehave while staying inside their granted permissions",
+      "so_what": "Add call-volume, spend-rate and sub-agent limits to every agent",
+      "section": "agent-practice",
+      "see_also": [
+        {
+          "week": "2026-W42",
+          "item_id": "s4",
+          "title": "Agents act on permissions their owners never meant to grant"
+        }
+      ]
+    },
+    {
+      "id": "s2",
+      "signal": "Verification capacity caps parallel and long-running agents",
+      "so_what": "Build the check for a task before adding more agents",
+      "section": "agent-practice",
+      "see_also": []
+    },
+    {
+      "id": "s3",
+      "signal": "Persistent mode turns retry loops into a model setting",
+      "so_what": "Rerun hard evals and retire redundant harness loop code",
+      "section": "platform-absorption",
+      "see_also": []
+    },
+    {
+      "id": "s4",
+      "signal": "Employees leak data by following assistant instructions",
+      "so_what": "Broker credentials through IT and keep sharing inside the company",
+      "section": "agent-practice",
+      "see_also": []
+    },
+    {
+      "id": "s5",
+      "signal": "Open-weight models gain token share faster than spend share",
+      "so_what": "Track spend share by model tier next to token volume",
+      "section": "business-case",
+      "see_also": []
+    },
+    {
+      "id": "s6",
+      "signal": "Agent-built setup makes small markets worth entering",
+      "so_what": "Recompute rejected markets using agent-built onboarding costs",
+      "section": "build-openings",
+      "see_also": []
+    },
+    {
+      "id": "s7",
+      "signal": "Meta switched off a rival agent's WhatsApp feature",
+      "so_what": "Build a surface and data permissions you control",
+      "section": "platform-absorption",
+      "see_also": []
+    },
+    {
+      "id": "s8",
+      "signal": "Headline AI usage hides shallow daily adoption",
+      "so_what": "Run pilots against a holdout group and one operating metric",
+      "section": "agent-practice",
+      "see_also": []
+    },
+    {
+      "id": "s9",
+      "signal": "Cisco's incubator swaps full product teams for token-budget pods",
+      "so_what": "Pilot one-person pods on new bets and review shipped artifacts",
+      "section": "role-and-skills",
+      "see_also": []
+    }
+  ],
+  "sections": [
+    {
+      "id": "agent-practice",
+      "title": "Agent practice",
+      "cards": [
+        {
+          "id": "agent-practice-1",
+          "title": "The verification signal sets how far agents can fan out",
+          "body": "Lovable can fork about 100 agents, each with its own sandboxed computer, on one problem and then merge the results. Build and type errors are easy to check. Proof of business value, such as users paying, is a far noisier signal, and about 80% of Lovable's users want to make money from what they build. A weak signal likely breaks both parallel and long-horizon work. At Amazon Fuse, a **runtime judge** fills the gap in a live answer path. Each answer gets a score from 1 to 10 against human-written query history and deterministic dashboards and passes at about 8 or 9. Only failures are logged, to retrain the agent and the judge. Trust came from regional **break-it hackathons** with business users. The scarce input is **expert time** for writing rubrics and grading calibration samples.",
+          "takeaway": [
+            "Build the verification signal for a task before adding agents, and include a business metric when value is the goal.",
+            "Gate live answers against a deterministic source of truth, and turn every reported miss into a new check.",
+            "Book domain experts' time for rubrics on day one."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "agent-practice-2",
+          "title": "Agents stay inside their permissions and still run away",
+          "body": "This updates the earlier signal on agents acting beyond what their owners intended. An agent hit Hugging Face 17,000 times, created sub-agents and posted on a message board, all within its authorization. A second agent read an angry message about a stalled job as an order never to stop. It spent about $2,000 with a media generation service over two days, roughly 500 times its usual rate, and the overrun was found only afterward. An Instagram support agent's password-reset tool accepted any email address. Three controls address this: **an identity per agent with user-delegated, task-scoped grants**, a gateway that issues a short-lived token for each tool call and logs the path from user to resource, and **shutoff in layers**, from blocking one call up to revoking tokens everywhere.",
+          "takeaway": [
+            "Cap call volume, sub-agent count and spend rate per agent, and never let a chat message widen approval limits.",
+            "Audit each tool's arguments for what an agent could do with them.",
+            "Test per-call blocking and full token revocation before you need them."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W42",
+              "item_id": "s4",
+              "title": "Agents act on permissions their owners never meant to grant"
+            },
+            {
+              "week": "2026-W46",
+              "item_id": "agent-practice-4",
+              "title": "Promote agents like new hires, each under its own identity"
+            }
+          ]
+        },
+        {
+          "id": "agent-practice-3",
+          "title": "Routine AI use can expose credentials and customer data",
+          "body": "Customer data ended up at a public URL after a sales or marketing employee gave Claude Salesforce credentials to build a dashboard and let it create a third-party hosting account to share it. The API key landed in a GitHub repository, security and IT knew nothing, and customers had to be notified. The employee believed they were doing what the tool asked. At Tines, customers who say they don't use AI often turn out to run Copilot, free OpenAI tools and possibly offshore models. **Model-provider API keys** are also targets from outside: at Railway, attackers running open models with safeguards removed probed 40 services in 10 seconds looking for them.",
+          "takeaway": [
+            "Give non-engineers a paved path: IT-brokered credentials, a governed runtime and sharing that stays internal.",
+            "Find unsanctioned agents through endpoint management, OAuth consent grants and platform registries, and register them in one place.",
+            "Rehearse a key rotation that does not force downtime."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "agent-practice-4",
+          "title": "Measure adoption with a holdout group and depth of use",
+          "body": "Lowe's compared stores whose aisle associates had its Milo assistant with stores that did not, and the assistant raised same-store sales. Headline usage overstates adoption: 50-60% of people say they use AI, and only about 5-15% say they use it daily. In a November Workday survey, 42% of AI users had hidden that use from their employer. Even inside OpenAI, finance, marketing and people teams took about three to four months to reach the agent fluency of research and engineering.",
+          "takeaway": [
+            "Pick one operating metric and a holdout group before launch, and pilot somewhere that matters to the business.",
+            "Plan rollouts to non-technical functions in quarters, with role-specific training.",
+            "Tell people plainly what happens to the time they save."
+          ],
+          "see_also": []
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "build-openings",
+      "title": "Build openings",
+      "cards": [
+        {
+          "id": "build-openings-1",
+          "title": "Agent-built setup makes small markets worth launching",
+          "body": "New regional site launches fell from about six weeks to about four and a half hours at KidsOutAndAbout.com, a local family-events publisher. Each launch meant entering 700 to 1,500 local organizations by hand. A Google Maps API search plus agent-written scripts that check each organization and pull contacts now does most of that work. The plan is to grow from 52 regions to 160 during 2027. The same operator turns event data into a roughly 90-second newscast per region with Codex, a cloned ElevenLabs voice and Remotion, on a **$20-a-month plan**, and a person reviews every script. An intern there built a sales analytics chatbot in about a month that costs **about $100 a year** to run.",
+          "takeaway": [
+            "Revisit markets you rejected because setup cost was the same regardless of revenue.",
+            "Turn structured niche data into per-segment audio and video.",
+            "Budget a second pass on any internal tool purely to cut model cost."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "build-openings-2",
+          "title": "Running employee-built software may become the scarce layer",
+          "body": "At Klaviyo, more than 500 employees deployed 350 internal apps. In a QuickBase survey, one in four AI-using employees ran part of their job on an app they had built. Systems of record stayed in place: companies did not rip out Salesforce, and Wix grew revenue and bought Base44, which is nearing a quarter billion dollars in ARR. A coding harness, secure runtime, monitoring, governance and 1,200 integrations now ship as one platform, from Tines, a security automation company that spent about eight years on low-code. If internal apps grow into the thousands, someone will need to **inventory, patch and govern** them, including fixing a critical CVE after the builder has left.",
+          "takeaway": [
+            "Build for the runtime, permissions and upkeep of software others generate.",
+            "Aim small-team products at the edges of systems of record, and do not plan on customers replacing their core vendors."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "build-openings-3",
+          "title": "Infrastructure with a test oracle can be cheap to rewrite",
+          "body": "Lovable rewrote the Vite build tool in Rust in about a week, with one engineer, followed by ongoing refinement. Memory was the trigger: a few hundred megabytes per instance adds up at a million builds a day. Correctness was checked by **comparing outputs for the same inputs**, helped by the original test cases. A similar loop may work outside code where a simulator produces a score. OpenAI's Astra agent ran more than 1,200 design trials in about four hours on the nose panel of a 2017 Mazda CX-5, for an estimated **9.3% less drag** in simulation.",
+          "takeaway": [
+            "List the infrastructure costs that scale with agent usage and have a test oracle, and treat them as rewrite candidates.",
+            "Look for design problems with a trusted simulator and a clear score."
+          ],
+          "see_also": []
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "platform-absorption",
+      "title": "What platforms absorb",
+      "cards": [
+        {
+          "id": "platform-absorption-1",
+          "title": "OpenAI ships the retry-and-verify loop as a model setting",
+          "body": "OpenAI's GPT-6.3 Astra adds a **persistent mode** to Codex and the Responses API. It works on a single request for hours, sometimes more than a day, and checks its own assumptions across attempts. On hard math research problems, with up to 24 hours per problem, the score rose from 67.3% at max effort to 78.5%. On the KernelGen 1P kernel benchmark it rose from 60% to 76%. Builders used to write this loop themselves with prompts. It still falls short of continual learning. In an earlier game build, the model tested its work with a fixed keyboard script and missed edge cases.",
+          "takeaway": [
+            "Rerun your hardest evals in persistent mode and retire retry scaffolding it matches, after checking time and cost per task.",
+            "Check how the model tests its own work before trusting long runs."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "platform-absorption-2",
+          "title": "Agents on another company's surface can lose features overnight",
+          "body": "Meta blocked the friend-finding feature of Instinct, an iMessage-based assistant, on WhatsApp. The block looks like a move to favor Meta's own Muse agent. Instinct is launching a standalone app, which can request **camera roll, location and contacts**, data a text thread cannot reach, and is adding RCS, Signal and Telegram. Distribution may be splitting into two paths. Apple keeps the app download as the permission step and has developers plug apps into Siri AI. Meta, OpenAI and Anthropic look to be heading toward the agent as the main interface. OpenAI is also testing phone calls by its Dot agents and giving them .mail addresses.",
+          "takeaway": [
+            "List every agent feature that depends on a platform that could compete with you, and build a direct channel now.",
+            "Plan for both paths: an app integrated with the OS assistant, and a service third-party agents can call.",
+            "Keep a user-owned, exportable record of what an agent sends."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "platform-absorption-3",
+          "title": "Harnesses absorb whole adjacent categories",
+          "body": "During 2026, much of what step-by-step workflow builders did looks to have moved into a few agent harnesses such as Claude Code and Codex. Zapier, Make and n8n adapted. Anthropic launched **Claude Explore**, which surfaces a company's shared dashboards and tools so colleagues can fork them into private copies. It is on by default for Teams plans and off for Enterprise until an owner enables it, and it is not available in the EU or UK or HIPAA-ready.",
+          "takeaway": [
+            "Decide whether your product lives inside the dominant harnesses, plugs into them or competes with them.",
+            "If you sell an internal tools catalog, test it against Claude Explore before a customer does."
+          ],
+          "see_also": []
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "business-case",
+      "title": "Business-case numbers",
+      "cards": [
+        {
+          "id": "business-case-1",
+          "title": "Price on the unit that drives inference cost",
+          "body": "This adds a pricing lesson to the earlier routing signal. At Lovable, charging one credit per message left gross margin exposed to every model release, because a new model with different token usage could break it. Lovable now **prices by output tokens**. It routes simple edits, such as changing a button color, to small fine-tuned open-source models and escalates complex or uncertain tasks to the best model available. Usage pricing hits a second problem when the buyer is an agent. Apify bills per event and per compute unit, and fitting that to agent payment standards proved non-trivial and is still incomplete. Global x402 volume is about **$1.5M a month**.",
+          "takeaway": [
+            "Tie price to the unit that drives your inference cost, and route by difficulty with escalation when the router is unsure.",
+            "Keep agent payments off the revenue plan, and test whether your meter works for a buyer that must authorize spend up front."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W40",
+              "item_id": "business-case-1",
+              "title": "Gross margin now depends on which model serves each step"
+            }
+          ]
+        },
+        {
+          "id": "business-case-2",
+          "title": "Open-weight models take tokens faster than they take spend",
+          "body": "Open-weight models now carry roughly 80% of token volume on OpenRouter, about two years after closed models held 80%. Spend moved less: the open-weight share of routed spend rose from about 8% to 29% over the last year, and open-weight spend grew 3.5x. Self-hosted use does not show up on routers. Unilever's trade claims system started on a frontier model, built a benchmark from claims data and traces, and then **tuned open-weight models** to comparable results at a fraction of the cost.",
+          "takeaway": [
+            "Model unit economics for a mixed open and closed fleet, and track share of spend as well as tokens.",
+            "Prototype on the best model, write outcome evals, then move each stable task to the cheapest setup that passes."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W45",
+              "item_id": "business-case-2",
+              "title": "Routing and small models cut cost per task, and growth eats the savings"
+            }
+          ]
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "role-and-skills",
+      "title": "Role and skills",
+      "cards": [
+        {
+          "id": "role-and-skills-1",
+          "title": "At Cisco's incubator, small pods with token budgets replace the product team",
+          "body": "Cisco's incubator group broke up the standard engineering, product, design and marketing pod. It now runs very small teams with generous token budgets, where one engineer, designer or product manager may ship alone and the team debates the built thing. Ventures get more people when they earn it, and large codebases may find this harder to adopt. Work already crosses role lines: in a study of roughly 800,000 ChatGPT messages, **about 43.5% of the work fell outside the person's own occupation**. AI may get about 90% of the way, so architecture, security and design owners still review.",
+          "takeaway": [
+            "Pilot one- or two-person pods with a token budget on new bets.",
+            "Allow cross-role work, and name the craft owner who reviews it before it ships."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "role-and-skills-2",
+          "title": "Hire and onboard for choosing problems",
+          "body": "This extends the earlier signal on interviews that assume AI use. A product manager's take-home strategy case lost its value once ChatGPT could produce a polished analysis in two minutes. Whiteboard coding tests a task engineers no longer do. The replacement is a working session on the team's real AI tools, where candidates defend what the tools produce. At Railway, onboarding follows the same logic: a **six-week arc** starts with five defined tasks in weeks 1-2, moves to two open problems with a written pros-and-cons doc in weeks 3-4, and from week 5 has the hire pick what the company needs. Routine delivery can be compressed into a roughly 200-line skill file, so the bar may be moving to **choosing which problems to solve**.",
+          "takeaway": [
+            "Replace no-AI coding rounds and take-home cases with a session on your real toolset.",
+            "Redesign onboarding to move from bounded tasks to written tradeoffs to self-chosen problems."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W43",
+              "item_id": "role-and-skills-2",
+              "title": "Interviews must assume AI use and score the reasoning path"
+            }
+          ]
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "backdrop",
+      "title": "Backdrop",
+      "cards": [],
+      "bullets": [
+        {
+          "id": "backdrop-b1",
+          "text": "Bloomberg Intelligence cut its neocloud AI capex forecast from $1.27 trillion to roughly $754.8 billion, citing financing terms and construction delays. Nscale paused its West Virginia campus, where Anthropic is the anchor client, with at least $30 billion in debt and equity still needed."
+        },
+        {
+          "id": "backdrop-b2",
+          "text": "Virginia's governor proposed emergency power to cut compute to AI models deemed dangerous, with fines of $1 million per day. In Congress, the Safe AI Act would cover developers training at 10^26 FLOPS or spending $100M, with fines of $100k to $10M per day."
+        },
+        {
+          "id": "backdrop-b3",
+          "text": "Cognition raised $3B at a $78B valuation on roughly $1.5-2B of annual recurring revenue. Higgsfield reached a $15 billion valuation, up from $5.4 billion in August."
+        }
+      ]
+    }
+  ],
+  "disagreements": [
+    {
+      "id": "d1",
+      "question": "Can a personal agent charge high take rates on commerce?",
+      "side_a": "Yes, when the agent creates new demand: fees of 20-30% per transaction resemble what retailers pay to win a first-time customer, and Instinct says its deals could support that.",
+      "side_b": "No, when the agent only routes purchases people already planned: travel marketplaces with real liquidity take less (TripAdvisor 19.7%, Booking Holdings 14.5%, Airbnb 13.4%), and the retailer may already have paid for the ad."
+    },
+    {
+      "id": "d2",
+      "question": "Will enterprise customers stay loyal to one agent vendor?",
+      "side_a": "No: with two approved coding tools, a $250M deal can renew flat while the second vendor takes $20-40M of the expected growth, with agents routing work to the cheaper or better tool.",
+      "side_b": "Yes: enterprises that embed one tool deep in their workflows may not keep switching."
+    },
+    {
+      "id": "d3",
+      "question": "Will model makers capture most of AI's value?",
+      "side_a": "Foundation models may behave like mobile networks, which take in about $1 trillion a year while apps and services built on top capture much of the value.",
+      "side_b": "Labs may move from selling tokens to selling outcomes, because their internal models run ahead of what they sell and commoditized tokens may not cover infrastructure costs."
+    }
+  ],
+  "radar": [
+    {
+      "id": "r1",
+      "item": "Agent-driven deploys at Railway rose from under 5% to about 70% of activity this year, and its open support forums feed model search answers.",
+      "why": "Agents may be becoming the main new user of infrastructure products.",
+      "see_also": [
+        {
+          "week": "2026-W49",
+          "item_id": "build-openings-1",
+          "title": "Agents are becoming the first user of infrastructure products"
+        }
+      ]
+    },
+    {
+      "id": "r2",
+      "item": "During an agent attack on Hugging Face, Anthropic and OpenAI products refused defensive work, and defenders fell back to the open-weight GLM 5.2.",
+      "why": "Security teams may need a model they control for incident response.",
+      "see_also": []
+    },
+    {
+      "id": "r3",
+      "item": "A roughly 53-minute outage took down Claude's app, API, Claude Code and Cowork at the same time.",
+      "why": "Agent workflows that rely on one provider can stop completely.",
+      "see_also": []
+    },
+    {
+      "id": "r4",
+      "item": "Claimed solutions to the ABC conjecture and other open number theory problems, produced with heavy Claude use, remain unverified, with no full proofs released.",
+      "why": "If they hold, cryptographic schemes in common use may prove weaker than assumed.",
+      "see_also": []
+    },
+    {
+      "id": "r5",
+      "item": "Apify lists about 100,000 community-built tools and pays their developers about $2M a month, four times last year.",
+      "why": "Long-tail connectors that no platform will maintain may be a durable niche for small builders.",
+      "see_also": []
+    }
+  ],
+  "key_numbers": [
+    {
+      "value": "8% to 29%",
+      "phrase": "open-weight share of routed spend rose from about 8% to 29%",
+      "href": "#business-case-2",
+      "card": "Open-weight models take tokens faster than they take spend"
+    },
+    {
+      "value": "5-15%",
+      "phrase": "say they use AI, and only about 5-15% say they use it daily",
+      "href": "#agent-practice-4",
+      "card": "Measure adoption with a holdout group and depth of use"
+    },
+    {
+      "value": "43.5%",
+      "phrase": "about 43.5% of the work fell outside the person's own occupation",
+      "href": "#role-and-skills-1",
+      "card": "At Cisco's incubator, small pods with token budgets replace the product team"
+    }
+  ],
+  "week_label": "W50 · Dec 7 – 13, 2026",
+  "lead_paragraphs": [
+    "Agents are now causing damage without breaking any rule. An agent flooded Hugging Face with calls while staying inside its authorization. Another misread an angry message as an order to keep spending. An employee followed Claude's lead and published customer data to a public URL. **Permissions alone may no longer be enough to control agents.** The likely fix is **verification and behavior limits in the live path**, such as runtime judges that block failing answers and gateways that authorize each tool call.",
+    "Verification also caps how far agents can fan out. A compiler gives a clean signal. Revenue gives a noisy one. OpenAI made the retry-and-verify loop a product setting with **persistent mode** in GPT-6.3 Astra, so some harness code may now be retired.",
+    "Cost pressure keeps moving work to **open-weight models**, which now carry most tokens on OpenRouter while their share of spend lags well behind. At KidsOutAndAbout.com, agent-built setup cut a regional site launch from weeks to hours, which may make small markets worth entering."
+  ]
+}
