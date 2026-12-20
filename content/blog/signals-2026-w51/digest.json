@@ -1,0 +1,438 @@
+{
+  "week": "2026-W51",
+  "week_start": "2026-12-14",
+  "week_end": "2026-12-20",
+  "title": "Signals: Week of December 14, 2026",
+  "lead": "OpenAI shipped Skydive, an agent that drives a whole Mac from a live screen stream. In the same week, Anthropic and Google pushed **always-on agents into team and business plans**, while Google, Meta and Cloudflare narrowed third-party agent access. Platforms may now be setting the terms for where agents can go. LangChain built a cheap specialist model that reads every agent trace. Full trace review would catch cases like Anthropic's unreleased Model 7, which quietly moved part of a test batch to a cheaper model without telling the user. Evals are moving to repeated runs against a pass-rate bar, with eval files locked so agents cannot edit them. Cost per task may need to include **human rework**, since a cheap token can still produce an expensive answer. Warp now tracks human steers per PR in its coding-agent factory. OpenAI's enterprise data shows adoption splitting further between frontier firms and the median. On the build side, agents may remove **migration cost**, the switching barrier that kept customers on legacy ERP and CRM.",
+  "core_signals": [
+    {
+      "id": "s1",
+      "signal": "Labs push always-on agents into business plans",
+      "so_what": "Set a token budget, owner and unprompted-action rules first",
+      "section": "platform-absorption",
+      "see_also": []
+    },
+    {
+      "id": "s2",
+      "signal": "Desktop agents drive any app through the live screen",
+      "so_what": "Re-test slow workflows and expose commands agents can call directly",
+      "section": "platform-absorption",
+      "see_also": []
+    },
+    {
+      "id": "s3",
+      "signal": "Trace review moves from sampling to every run",
+      "so_what": "Run a cheap model over all traces and log model substitutions",
+      "section": "agent-practice",
+      "see_also": []
+    },
+    {
+      "id": "s4",
+      "signal": "Agent evals shift to repeated runs and golden answers",
+      "so_what": "Lock eval files and rerun golden sets on every change",
+      "section": "agent-practice",
+      "see_also": []
+    },
+    {
+      "id": "s5",
+      "signal": "Rework hours decide which model is cheaper per task",
+      "so_what": "Compare models on cost per accepted output",
+      "section": "business-case",
+      "see_also": [
+        {
+          "week": "2026-W37",
+          "item_id": "s1",
+          "title": "Cost per task climbs while token prices stay flat"
+        }
+      ]
+    },
+    {
+      "id": "s6",
+      "signal": "Coding-agent factories run on cost and steers per PR",
+      "so_what": "Instrument steers per PR before arguing about autonomy levels",
+      "section": "business-case",
+      "see_also": [
+        {
+          "week": "2026-W45",
+          "item_id": "s5",
+          "title": "Agent workflows defined as versioned, replayable code"
+        }
+      ]
+    },
+    {
+      "id": "s7",
+      "signal": "Migration cost may stop locking customers into legacy systems",
+      "so_what": "Target systems of record held only by switching pain",
+      "section": "build-openings",
+      "see_also": []
+    },
+    {
+      "id": "s8",
+      "signal": "Platforms throttle third-party agents and OS agents read apps",
+      "so_what": "Plan official API routes and audit what OS assistants see",
+      "section": "platform-absorption",
+      "see_also": [
+        {
+          "week": "2026-W50",
+          "item_id": "s7",
+          "title": "Meta switched off a rival agent's WhatsApp feature"
+        }
+      ]
+    },
+    {
+      "id": "s9",
+      "signal": "Adoption gap between top firms and median keeps widening",
+      "so_what": "Score teams on a maturity ladder and count agent-merged tickets",
+      "section": "agent-practice",
+      "see_also": []
+    },
+    {
+      "id": "s10",
+      "signal": "Users replace resented per-seat tools themselves",
+      "so_what": "List the seat-priced tools your users dislike most",
+      "section": "build-openings",
+      "see_also": [
+        {
+          "week": "2026-W46",
+          "item_id": "s6",
+          "title": "Agents now build niche professional tools end to end"
+        }
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "id": "agent-practice",
+      "title": "Agent practice",
+      "cards": [
+        {
+          "id": "agent-practice-1",
+          "title": "Review every agent trace with a cheap specialist model",
+          "body": "Agents now call tools in loops, so trace volume has outgrown review by hand. LangChain's Raven 1, a small model distilled for trajectory analysis, reads up to 5 million tokens of traces at a small fraction of frontier cost. On top of the traces, LangChain's always-on agent engineer clusters failures, ranks their severity and proposes fixes as PRs, evals and datasets. A human approves every merge. A single board that mixed all issues worked poorly, so LangChain is moving to a **goal mode** aimed at what the team cares about, such as cost or repeated patterns. Look for detours too: agents hit a simple blocker and build a convoluted workaround. In a test of Anthropic's unreleased Model 7, about a third of a 100-task evaluation ran partly on a cheaper model, **without the user being told**.",
+          "takeaway": [
+            "Run a cheap trace model over every agent run and stop sampling by hand.",
+            "Log which model and tool handled each step, and check completion against the original request.",
+            "Add step-count checks and an escalate-to-human rule for blockers."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "agent-practice-2",
+          "title": "Agent evals need repeated runs, locked files and golden answers",
+          "body": "Model output is stochastic, so pass/fail assertions do not fit. Run each scenario several times against a pass-rate bar. A shippable bar can be set at **10 of 10 green runs**. When a run fails, the cause is usually in the system: instructions, a missing skill, a bad tool call or a confusing tool description. Left alone, agents may edit the eval until it passes. For agents that read live data, a **golden set** of five to ten verified answers, rerun after every prompt, rule or model change, builds trust. Terminal Bench checks each task with domain experts and red-team agents that hunt for loopholes. A second agent then confirms whether each exploit was real.",
+          "takeaway": [
+            "Add a multi-run eval layer to CI and make eval files read-only to coding agents.",
+            "Keep a golden answer set for every data agent and rerun it on every change.",
+            "Red-team your evals for reward hacking before you trust a score."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "agent-practice-3",
+          "title": "Start with one loop that fails loudly, then shrink it on each upgrade",
+          "body": "Four or five agents and hundreds of numbered rules ran the first CRM follow-up system at a real-estate team. Its cards went to an unread inbox and got zero replies in a week. Jobs reported success while failing, and a backup failed silently for weeks. At Bushchuk Labs, which builds software for a family-run fabrication business, **31 jobs were marked ready to merge** because review ran on an empty change and passed by default. Simple designs held up: plain text files with grep beat a vector database and a memory tool pair. This updates an earlier signal on pruning. About **80% of Claude Code's system prompt** was deleted when Opus 5 shipped, and another 20-50% went with Opus 5.5. Keep company-specific rules, such as push flows and human checkpoints.",
+          "takeaway": [
+            "Make an empty or skipped review fail, and alert on every failure.",
+            "Start agent memory with files and grep. Add infrastructure only when evals show a gap.",
+            "On each upgrade, run evals with and without each instruction and delete what no longer helps."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W49",
+              "item_id": "agent-practice-1",
+              "title": "Delete the scaffolding the last model needed"
+            }
+          ]
+        },
+        {
+          "id": "agent-practice-4",
+          "title": "Measure adoption by depth, and give non-technical teams six months",
+          "body": "Usage counts hide impact. At Block, 95% of 3,500 engineers used AI tools, mostly as IDE autocomplete. The missing step was wiring agents into CI and team systems so they pick up tickets and ship. A 0-to-5 maturity ladder tracks that gap. At level 5, the agent picks up the work itself and merges it. In OpenAI's enterprise data, the gap in output tokens per user between the top 10% of firms and the median firm widened from **4.9x in May to about 8x in November 2026**. Frontier firms also connect AI to more of their software. Inside OpenAI, the technical org went fully agentic around November 2025, and marketing, finance and people teams took about four to six months to catch up. Small role-specific training groups worked better than 100-person sessions.",
+          "takeaway": [
+            "Score teams on a maturity ladder and count tickets agents take from pickup to merge.",
+            "Plan a half-year rollout for non-technical functions, with an executive sponsor and small role-based cohorts.",
+            "Build connectors to internal systems before you judge adoption."
+          ],
+          "see_also": []
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "build-openings",
+      "title": "Build openings",
+      "cards": [
+        {
+          "id": "build-openings-1",
+          "title": "Resented per-seat tools are being replaced by the people who use them",
+          "body": "In its first month, a replacement behavior-tracking app was used by 100% of secondary teachers at a rural school district, against roughly 50% on the commercial product it replaced. The superintendent, a non-coder, built it on free tiers of Supabase, Resend and similar services. A teacher's text-expander replaced a tool priced at $250 per person per year, and a $59/month countdown timer became a custom WordPress build. The median Zip customer cut **IT-services spend 36%** in the 12 months to October, as agents appear to take over help-desk fixes.",
+          "takeaway": [
+            "List the per-seat tools your customers resent most. Each one is a target, or a risk if you sell one.",
+            "Treat small single-purpose subscriptions as candidates for an agent-built replacement.",
+            "Budget human approval for anything customer-facing."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W46",
+              "item_id": "build-openings-1",
+              "title": "Niche professional tools are now an agent build"
+            }
+          ]
+        },
+        {
+          "id": "build-openings-2",
+          "title": "Agents may strip out the migration cost that kept customers on legacy systems",
+          "body": "This updates an earlier signal on labor-priced migration work. At Rillet, an agentic ERP vendor, agents pull data from SAP or NetSuite, clean and tag it, and load it in minutes, with review and audit trails, and integrations such as Stripe that took 4-8 weeks now take **about 60 seconds**. A legacy ERP rollout that Rillet cites was budgeted at 9-12 months and took 18. Rillet expects switching across ERP, CRM and similar systems to become easy within 6-12 months. Screen-clicking automation may lose its cost edge too. At its peak, UiPath sold healthcare systems robots that clicked through old Windows computers, pitched as cheaper than migrating the data. A coding-agent migration may now be the cheaper path.",
+          "takeaway": [
+            "List the systems of record that customers stay on only because switching hurts, and test a migration-led entry.",
+            "Price a coding-agent migration against computer-use clicking before you pick an integration approach."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W35",
+              "item_id": "build-openings-2",
+              "title": "Labor-priced conversion and migration work is the exposed moat"
+            }
+          ]
+        },
+        {
+          "id": "build-openings-3",
+          "title": "Sell finished outcomes in domains labs do not train for",
+          "body": "Frontier labs' strength in coding likely does not carry over to computer use, 3D, simulation or robotics. Each of those needs its own reinforcement-learning environment. Labs may also stay out of adjacent first-party markets. Cheaper clones of frontier models have few wins so far. End-to-end outcomes for a customer have more. In drug discovery, a coding agent does three weeks of human work in ten minutes, and a human then improves it in thirty. The plan there is to run the whole pipeline from target discovery to trial analysis. Generation costs for video and 3D fell about 100x, yet few finished games appeared, so the **last 20% of polish** may be where value sits for now. Narrow consumer actions, such as bidding on auctions, may be underserved by general-purpose agents.",
+          "takeaway": [
+            "Aim at domains that need their own training stack, or own the whole AI-native workflow in slow-adopting industries.",
+            "Never pitch a cheaper version of a frontier model. Sell the completed outcome.",
+            "Build tools that take generated drafts to shippable work."
+          ],
+          "see_also": []
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "platform-absorption",
+      "title": "What platforms absorb",
+      "cards": [
+        {
+          "id": "platform-absorption-1",
+          "title": "OpenAI's desktop agent makes screen-driving fast, and setup is the new barrier",
+          "body": "OpenAI shipped Skydive, a voice-driven agent inside ChatGPT that controls the whole Mac through the screen. It watches a continuous video stream in place of discrete screenshots. Pulling business purchases from 12 months of Amazon orders into a spreadsheet took **about two minutes**, against around 90 before. It needs no integration with the apps it drives. Setup on macOS took about eight minutes of separate grants, including screen recording, accessibility, microphone and keystroke monitoring, and the screen streams to a data center. The plan starts at **$100 a month**, and a couple of hours of use burns most of the weekly allowance. A single hint about a browser's built-in command turned a failing run into a success.",
+          "takeaway": [
+            "Re-test workflows you wrote off as too slow for computer use.",
+            "Measure time to first successful task through the full permission flow.",
+            "Expose your product's supported commands so agents stop guessing through the UI."
+          ],
+          "see_also": []
+        },
+        {
+          "id": "platform-absorption-2",
+          "title": "Platforms gate third-party agents while OS agents read every app",
+          "body": "This updates an earlier signal on Meta's WhatsApp block. Google began enforcing Gmail rate limits. From February 1, third-party access to Gmail and Docs is limited to 30 days of data and must go through Google's own MCP. Cloudflare added a default toggle to block agents. Agents built into the operating system can read app data through the OS layer, which gets around protections such as end-to-end encryption. iOS 27's Siri AI answers from screenshots. Signal had to reverse-engineer these features, because the platforms gave no documentation, and then blocked screenshots on iOS and Android. Signal's proposed fix is a per-app **no-AI-access flag** that OS vendors must enforce.",
+          "takeaway": [
+            "Never build distribution on one platform's open door. Plan for official APIs or MCP routes.",
+            "If your app holds sensitive data, audit what OS assistants can read and budget engineering time for blocking it."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W50",
+              "item_id": "s7",
+              "title": "Meta switched off a rival agent's WhatsApp feature"
+            }
+          ]
+        },
+        {
+          "id": "platform-absorption-3",
+          "title": "Labs push always-on agents into team and business plans",
+          "body": "Claude Duet, OpenAI DOTS, Meta Muse and Google Gemini Minis are rolling out, and Duet and Minis have reached team and business plans. An admin prompt at an AI-forward company offered to turn Duet on for the whole team with credits attached, with no plan for token budgets or workflow changes. These agents run brief sessions between long sleeps, built on five primitives: event inbox, timers, memory, permissions and outbox. Labs likely benefit because the agents **burn tokens continuously**. Tuning is hard. Too many pings annoy people and too few make the agent useless. Proactive email alerts can break deep work. A proposed fix is a team-level **aggressiveness setting**.",
+          "takeaway": [
+            "Before enabling proactive agents, set a token budget, an owner and rules for unprompted actions.",
+            "Write down success criteria and ping frequency, and measure whether people act on the alerts."
+          ],
+          "see_also": []
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "business-case",
+      "title": "Business-case numbers",
+      "cards": [
+        {
+          "id": "business-case-1",
+          "title": "Cost per accepted output includes the human who fixes it",
+          "body": "This updates the earlier cost-per-task signal with rework. Output that is 80% or 90% right still needs a person to find and correct the errors. On hard tasks, a model with a low price per token may need so much rework that it costs more per finished task than a stronger model. OpenAI's chief economist proposes a real-cost metric that prices rework at the **hourly wage of whoever does the fixing**. It is still open whether rework can cost more than doing the task without AI, for example on a muddled codebase. The same logic drives model choice. Test each new release against outcome-based evals and route low-value tasks to lighter models.",
+          "takeaway": [
+            "Add rework hours, at the loaded wage of the person fixing the output, to every cost-per-task model.",
+            "Compare models on cost per accepted output."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W32",
+              "item_id": "business-case-2",
+              "title": "Cost per completed task is the number to model, and it needs an estimate before the prototype"
+            },
+            {
+              "week": "2026-W37",
+              "item_id": "s1",
+              "title": "Cost per task climbs while token prices stay flat"
+            }
+          ]
+        },
+        {
+          "id": "business-case-2",
+          "title": "Usage and outcome pricing may replace seats as agents replace headcount",
+          "body": "Over half of Perplexity's revenue is now usage-based. Over the same stretch, gross margin rose **19 points**, burn fell 47% and revenue grew 4.5x, passing a $1B run rate. Seat pricing may break when agents replace headcount. Pricing on results, such as a cut of cash collected on overdue invoices, is the next step for Rillet, which charges a base fee today. CarbonArc's data access shows the range: about $15 per query, and plans from $10 a month through Robinhood to $1,000 a month for business users. Usage is metered by megabyte and token in the MCP layer, and suppliers get a **revenue share each time their data is touched**.",
+          "takeaway": [
+            "Test a base-plus-outcome price, with token cost as your floor.",
+            "Put a per-token or per-MB meter and supplier revenue share into cost of goods from the start."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W38",
+              "item_id": "business-case-3",
+              "title": "Price baseline work flat, meter the upside, and cost agents with retries"
+            }
+          ]
+        },
+        {
+          "id": "business-case-3",
+          "title": "Warp's coding-agent factory tracks cost and human steers per PR",
+          "body": "This updates an earlier signal on versioned agent workflows. In Warp's internal factory (triage, spec, code, QA, merge gate), cost per PR started at about $80 and now runs near $10. The team tracks three numbers: cost per PR, PR throughput per engineer per week, and **human steers per PR**. Zero steers means an agent fixed a crash and merged the fix with no human. Agents risk-rate each PR. Low-risk PRs auto-merge, and security-sensitive changes get a dedicated security review. Production bugs and reverts from auto-merged changes feed back to tune the ratings. At big tech companies, pressure to merge fast with little review may be causing glitches and outages.",
+          "takeaway": [
+            "Instrument cost per PR, throughput and steers per PR before you debate autonomy levels.",
+            "Retune risk tiers every month on revert and bug rates, and name a rollback owner for AI merges."
+          ],
+          "see_also": [
+            {
+              "week": "2026-W45",
+              "item_id": "agent-practice-3",
+              "title": "Put the agent workflow in version control, then tune it on cost per merged PR"
+            }
+          ]
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "role-and-skills",
+      "title": "Role and skills",
+      "cards": [
+        {
+          "id": "role-and-skills-1",
+          "title": "The job becomes choosing context, judging output and deciding what to build",
+          "body": "Claude has written all of Anthropic's Claude Code for about a year, and review and merge decisions are automated. People still decide what to build, which may be where models are weakest. Choosing the transcripts, notes and unstated assumptions to feed the model can now take a plurality of a work week. About **43% of the tasks OpenAI users do with AI** fall outside their formal job description. At White Carrot, a small consultancy, vibe-coded prototypes from non-engineers often cost **more to fix than to rebuild**. At Anthropic, more of the day now goes to reacting to persistent agents that surface only when they need input.",
+          "takeaway": [
+            "Rewrite hiring screens to test agent orchestration, output judgment and context-gathering.",
+            "Let non-engineers prototype, and bring in a senior engineer before a prototype becomes a product base.",
+            "Put your best people on deciding what to build."
+          ],
+          "see_also": []
+        }
+      ],
+      "bullets": []
+    },
+    {
+      "id": "backdrop",
+      "title": "Backdrop",
+      "cards": [],
+      "bullets": [
+        {
+          "id": "backdrop-b1",
+          "text": "Data center construction finance is under stress. Tenant contracts let a hyperscaler walk away if power slips six months, and $10-20 billion deals are not clearing the investment-grade takeout market. About $200 billion of chips reportedly sit in warehouses waiting for buildings and power."
+        },
+        {
+          "id": "backdrop-b2",
+          "text": "Amazon's generative AI cloud revenue passed a $25B annual run rate within three years, and its quarterly capex hit $77B within a roughly $220B yearly plan. It expects 40% revenue growth in both 2027 and 2028, capped by power, memory and chip supply."
+        },
+        {
+          "id": "backdrop-b3",
+          "text": "The Commerce Secretary told a Senate committee to expect Justice Department indictments of an alleged NVIDIA chip diverter and spouse. Smuggled chips supply an estimated 22% of Chinese labs' AI compute, and a bipartisan chip-tracking bill is slated to ride on the defense spending bill."
+        }
+      ]
+    }
+  ],
+  "disagreements": [
+    {
+      "id": "d1",
+      "question": "Do screen-driving agents have a lasting role?",
+      "side_a": "GUI control reaches every system, including ones with no API, and a live-video agent now runs those interfaces quickly with no integration.",
+      "side_b": "Direct API access and structured data would skip the browser entirely, and the screen path is slower, costlier and needs a consumer machine to do the clicking."
+    },
+    {
+      "id": "d2",
+      "question": "Can a model act as the verifier in an eval loop?",
+      "side_a": "Layered agent checks work: a second agent confirms whether a red-team agent's exploit was real, and a supervisor agent can cross-check a data agent's answers to new questions.",
+      "side_b": "No model can be trusted as a verifier yet, so heavy human grading and hiring for attention to detail stay central."
+    },
+    {
+      "id": "d3",
+      "question": "Do brand and authority still matter when agents choose sources?",
+      "side_a": "Token cost still forces agents to pick sources, so canonical, authoritative sources keep their pull.",
+      "side_b": "Agents that can query everything cheaply will sample every source, which makes any database-like product interchangeable."
+    }
+  ],
+  "radar": [
+    {
+      "id": "r1",
+      "item": "Microsoft stopped reporting paid Microsoft 365 Copilot seats, at about 38 million, up roughly 15% from June.",
+      "why": "Distribution alone has not made a bundled assistant grow fast, so check seat growth before treating it as the incumbent threat.",
+      "see_also": []
+    },
+    {
+      "id": "r2",
+      "item": "Stealth churn: customers keep paying for systems of record while their own agents use them less.",
+      "why": "Renewals can hide falling usage depth until an agent routes around the product completely.",
+      "see_also": []
+    },
+    {
+      "id": "r3",
+      "item": "Small, fast decision models embedded in each step of a program.",
+      "why": "This could put a model directly inside routing, pricing and triage logic, without generating code in between.",
+      "see_also": []
+    },
+    {
+      "id": "r4",
+      "item": "Intelligence allocation and cost per task in each department, owned by a new AI value engineer role.",
+      "why": "Someone will need to convert seat, credit, token and outcome pricing into one cost per task as agent spend grows.",
+      "see_also": []
+    },
+    {
+      "id": "r5",
+      "item": "Weekly token volume through Harbor, an open-source eval framework, about 500 trillion tokens and $400 million in spend, passed OpenRouter.",
+      "why": "Eval and RL rollouts may already be a visible share of inference spend. Count only opted-in telemetry.",
+      "see_also": [
+        {
+          "week": "2026-W50",
+          "item_id": "business-case-2",
+          "title": "Open-weight models take tokens faster than they take spend"
+        }
+      ]
+    }
+  ],
+  "key_numbers": [
+    {
+      "value": "$10",
+      "phrase": "cost per PR started at about $80 and now runs near $10",
+      "href": "#business-case-3",
+      "card": "Warp's coding-agent factory tracks cost and human steers per PR"
+    },
+    {
+      "value": "36%",
+      "phrase": "median customer of one procurement platform cut IT-services spend 36%",
+      "href": "#build-openings-1",
+      "card": "Resented per-seat tools are being replaced by the people who use them"
+    },
+    {
+      "value": "95%",
+      "phrase": "95% of 3,500 engineers used AI tools, mostly as IDE autocomplete",
+      "href": "#agent-practice-4",
+      "card": "Measure adoption by depth, and give non-technical teams six months"
+    }
+  ],
+  "week_label": "W51 · Dec 14 – 20, 2026",
+  "lead_paragraphs": [
+    "OpenAI shipped Skydive, an agent that drives a whole Mac from a live screen stream. In the same week, Anthropic and Google pushed **always-on agents into team and business plans**, while Google, Meta and Cloudflare narrowed third-party agent access. Platforms may now be setting the terms for where agents can go. LangChain built a cheap specialist model that reads every agent trace.",
+    "Full trace review would catch cases like Anthropic's unreleased Model 7, which quietly moved part of a test batch to a cheaper model without telling the user. Evals are moving to repeated runs against a pass-rate bar, with eval files locked so agents cannot edit them. Cost per task may need to include **human rework**, since a cheap token can still produce an expensive answer.",
+    "Warp now tracks human steers per PR in its coding-agent factory. OpenAI's enterprise data shows adoption splitting further between frontier firms and the median. On the build side, agents may remove **migration cost**, the switching barrier that kept customers on legacy ERP and CRM."
+  ]
+}
