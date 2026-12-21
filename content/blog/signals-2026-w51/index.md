@@ -1,6 +1,6 @@
 ---
 title: "Signals: Week of December 14, 2026"
-date: "2026-12-21"
+date: "2026-12-21T00:00:00Z"
 description: "OpenAI shipped Skydive, an agent that drives a whole Mac from a live screen stream."
 slug: "signals-2026-w51"
 layout: "signals"
